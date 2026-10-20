@@ -120,6 +120,8 @@ def generate():
         schemas['Native' + name] = {'type': 'object', 'properties': props, 'additionalProperties': False}
         out.extend([f'template<> struct NativeCodec<{name}> {{',
                     f'    static GS::ObjectState Read (const {name}& value) {{', '        GS::ObjectState os;'])
+        if not props:
+            out.append('        (void) value;')
         for f in fields:
             if f['writable']:
                 out.append(f'        AddNative (os, "{f["name"]}", value.{f["name"]});')
@@ -129,6 +131,8 @@ def generate():
         out.extend(['        return os;', '    }',
                     f'    static void Add (GS::ObjectState& os, const char* key, const {name}& value) {{ os.Add (key, Read (value)); }}',
                     f'    static NativeError ApplyFields (const GS::ObjectState& os, {name}& value, {name}& mask, bool& changed) {{'])
+        if not props:
+            out.append('        (void) value; (void) mask; (void) changed;')
         keys = list(props)
         keylist = ', '.join('"' + k + '"' for k in keys)
         out.append(f'        if (auto error = CheckNativeKeys (os, {{{keylist}}}); error.HasValue ()) return error;')

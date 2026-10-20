@@ -2077,10 +2077,12 @@ template<> struct NativeCodec<API_RailingPostType> {
 template<> struct NativeCodec<API_RailingFinishType> {
     static GS::ObjectState Read (const API_RailingFinishType& value) {
         GS::ObjectState os;
+        (void) value;
         return os;
     }
     static void Add (GS::ObjectState& os, const char* key, const API_RailingFinishType& value) { os.Add (key, Read (value)); }
     static NativeError ApplyFields (const GS::ObjectState& os, API_RailingFinishType& value, API_RailingFinishType& mask, bool& changed) {
+        (void) value; (void) mask; (void) changed;
         if (auto error = CheckNativeKeys (os, {}); error.HasValue ()) return error;
         return {};
     }
