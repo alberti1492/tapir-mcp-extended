@@ -1,0 +1,156 @@
+{
+  "version": "1.8.0",
+  "variant": "local development build; not an upstream release",
+  "date": "2026-10-16",
+  "baseCommit": "1a48a26ddd7d526a1e171f6a070f507fa5be47e4",
+  "status": "partially live-tested; targeted zone corrections passed on AC29 including attached MCP after restart",
+  "newCommands": [
+    "GetNativeToolDefaults",
+    "SetNativeToolDefaults",
+    "GetElementGeometry",
+    "SetElementGeometry",
+    "GetAssemblySegmentSettings",
+    "SetAssemblySegmentSettings",
+    "GetProfileSettings",
+    "SetProfileSettings",
+    "SplitAssemblySegments",
+    "GetViewDesignOptions",
+    "SetViewDesignOptions",
+    "OpenNavigatorView",
+    "CreateGDLObjects",
+    "GetLibraryPartDefinition",
+    "UpdateGDLScripts",
+    "GetZoneSettings",
+    "SetZoneSettings",
+    "GetZoneLabelingSettings",
+    "SetZoneLabelingSettings"
+  ],
+  "tapirCommands": 316,
+  "typedStructures": 60,
+  "writableFieldDefinitions": 514,
+  "builds": {
+    "29": {
+      "status": "passed",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "signature": "local ad-hoc, verified",
+      "archive": "TapirNativeElements_1.8.0_AC29_Mac.zip"
+    },
+    "30": {
+      "status": "passed",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "signature": "local ad-hoc, verified",
+      "archive": "TapirNativeElements_1.8.0_AC30_Mac.zip"
+    }
+  },
+  "tests": {
+    "nativeBindingsAndGeometry": {
+      "29": 194,
+      "30": 194,
+      "status": "passed"
+    },
+    "nativeSchemas": 13,
+    "advancedSchemaContracts": 11,
+    "mcpCatalogSchemas": 316,
+    "newMcpSearches": 19,
+    "mcpVersionSelectionTests": 3,
+    "mcpValidation": "outputs/mcp-catalog-1.8.0/validation.json"
+  },
+  "liveModelTests": {
+    "status": "partial pass; known failures",
+    "date": "2026-10-17",
+    "archicad": "29 CHE build 5101",
+    "tapir": "1.8.0",
+    "archicadRestarted": false,
+    "project": "<test-project-directory>/Ohne Titel.pln",
+    "report": "outputs/live-validation-1.8.0-20261017/REPORT.md",
+    "gdl": "creation, scalar dimensions, 4/6/8 legs and script persistence passed",
+    "designOptions": "A/B/MainModelOnly visibility passed",
+    "zones": "partial; manual geometry and quantity area inconsistent after edit",
+    "schedules": "existing schedule opened; UI XLSX export validated; MCP publisher not tested",
+    "preservation": "resolved: original rectangular template PolyLine manually deleted by user; recovered type and coordinates from unchanged saved original; all 30 mutation steps replayed in a separate copy preserve the ID",
+    "initialElementCount": 26,
+    "finalElementCount": 36,
+    "newElementIds": 11,
+    "newPrimaryElements": 9
+  },
+  "mcp": {
+    "catalog": "1.8.0 staged",
+    "startupSelection": "matching installed add-on version",
+    "liveInstalledAndSelected": "1.8.0",
+    "restartRequired": false
+  },
+  "coverage": "partial; not all UI controls or geometry/topology changes are implemented",
+  "limits": [
+    "existing polygon vertex/contour counts and topology IDs are preserved",
+    "new or missing custom stair lines cannot yet be created by SetElementGeometry",
+    "arbitrary curtain-wall gridmesh/topology and whole-wall semantic resize remain unimplemented",
+    "library-specific GDL geometry requires separate parameter scripts and model tests",
+    "associative railing host writing not implemented",
+    "Windows and Archicad 25-28 builds not verified",
+    "generic SetDetailsOfElements does not yet perform the new full write-readback verification",
+    "profile modifier solving, deleting/replacing setup definitions and per-element modifier values remain unimplemented",
+    "segment split excludes tapered/profiled targets and custom profile memo records",
+    "shell creation, new roof/shell polygon topology and full edge controls remain unimplemented",
+    "GDL object definition and scalar defaults are read back; GDL syntax/execution and geometry require model tests",
+    "GDL creation currently excludes arrays/dictionaries; existing parameter-table restructuring is not implemented",
+    "Design Option visibility is applied through saved views; no direct eye toggle for an unsaved current view",
+    "full Zone stamp/label coverage and geometric regeneration are not runtime certified",
+    "native interactive schedule scheme authoring is not implemented"
+  ],
+  "details": "development/RELEASE-1.8.0.md",
+  "revision": "GDL library authoring, saved-view Design Option visibility and Zone/stamp/label settings",
+  "authoringDetails": "development/AUTHORING-1.8.0.md",
+  "correctedTestBuild": {
+    "buildId": "1.8.0-zone-fix-20261017.2",
+    "status": "passed AC29 integrated runtime and fresh MCP stdio acceptance; AC30 compiled/unit-tested only",
+    "packages": "dist/1.8.0-zone-fix-20261017.2",
+    "nativeChecks": {
+      "29": 211,
+      "30": 211
+    },
+    "schemaTests": 24,
+    "mcpTests": 12,
+    "installedMcpCode": "updated and verified through attached chat connection after user restart",
+    "liveBridge": "outputs/zone-fix-1.8.0-20261017/live-idle-bridge.json",
+    "priorBuildLive": "outputs/zone-fix-1.8.0-20261017/live-loaded-fix1.json",
+    "quantitySemantics": "native project-wide Zone update once per quantity-affecting batch; deferred native read-only verification after idle; no replayed writes",
+    "details": "development/ZONE-FIX-1.8.0.md",
+    "liveIntegrated": "outputs/zone-fix-1.8.0-20261017/live-integrated-fix2.json",
+    "liveFreshMcp": "outputs/zone-fix-1.8.0-20261017/live-fresh-mcp.json",
+    "acceptanceReport": "outputs/zone-fix-1.8.0-20261017/ACCEPTANCE.md",
+    "preservation": {
+      "elementCount": 38,
+      "allInitialIdsPreserved": true,
+      "exactOriginalBoundsRestored": true,
+      "projectSaved": true
+    },
+    "liveChecks": {
+      "manualFootprints": [
+        14,
+        17
+      ],
+      "reductionsPercent": [
+        10,
+        20
+      ],
+      "nativeCalculatedAreas": [
+        12.6,
+        15.3,
+        13.6
+      ],
+      "automaticZoneArea": 9.36,
+      "gdlLowercaseHeight": true,
+      "fixedHeightZone": 2.95,
+      "savedViewClone": true,
+      "scheduleWindowHonestFallback": "Unknown",
+      "freshMcpTools": 318
+    },
+    "liveAttachedMcp": "outputs/zone-fix-1.8.0-20261017/live-attached-mcp-restarted.json"
+  }
+}

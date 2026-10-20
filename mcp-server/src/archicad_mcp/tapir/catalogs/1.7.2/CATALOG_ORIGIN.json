@@ -1,0 +1,11 @@
+{
+  "version": "1.7.2",
+  "variant": "local native-elements development build; not an upstream release",
+  "baseCommit": "1a48a26ddd7d526a1e171f6a070f507fa5be47e4",
+  "source": "docs/archicad-addon in this repository",
+  "sha256": {
+    "command_definitions.js": "4d28424a73b13190b6d8f6bb54a31cf3aab1dfa088f6e132965a5811b84cf413",
+    "common_schema_definitions.js": "fbe619d890fe60b66a44a2077cea3d3c3175f2f5a93dbd213991fe7273f0e1a2"
+  },
+  "commands": 297
+}

@@ -1,0 +1,13 @@
+{
+  "tapirUpstream": "https://github.com/ENZYME-APD/tapir-archicad-automation",
+  "baseCommit": "1a48a26ddd7d526a1e171f6a070f507fa5be47e4",
+  "localVersion": "1.8.0",
+  "buildId": "1.8.0-zone-fix-20261017.2",
+  "mcpUpstream": "https://github.com/lgradisar/archicad-mcp",
+  "snapshotDate": "2026-10-20",
+  "notes": [
+    "Local development version; not an upstream release.",
+    "Tapir and MCP licences retained separately.",
+    "No project models, SDKs, credentials, environments or historical binary build directories included."
+  ]
+}

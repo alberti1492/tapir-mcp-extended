@@ -1,0 +1,10 @@
+{
+  "discovery": {
+    "tapir_commands": 316,
+    "mcp_tools": 318,
+    "missing": []
+  },
+  "search": {
+    "finds_180_zone_command": true
+  }
+}

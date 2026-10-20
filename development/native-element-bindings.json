@@ -1,0 +1,4355 @@
+{
+  "baseCommit": "1a48a26ddd7d526a1e171f6a070f507fa5be47e4",
+  "devkit": "29.3000",
+  "roots": {
+    "Stair": {
+      "member": "stair",
+      "type": "API_StairType"
+    },
+    "Tread": {
+      "member": "stairTread",
+      "type": "API_StairTreadType"
+    },
+    "Riser": {
+      "member": "stairRiser",
+      "type": "API_StairRiserType"
+    },
+    "StairStructure": {
+      "member": "stairStructure",
+      "type": "API_StairStructureType"
+    },
+    "Railing": {
+      "member": "railing",
+      "type": "API_RailingType"
+    },
+    "RailingNode": {
+      "member": "railingNode",
+      "type": "API_RailingNodeType"
+    },
+    "RailingSegment": {
+      "member": "railingSegment",
+      "type": "API_RailingSegmentType"
+    },
+    "RailingPattern": {
+      "member": "railingPattern",
+      "type": "API_RailingPatternType"
+    },
+    "RailingPost": {
+      "member": "railingPost",
+      "type": "API_RailingPostType"
+    },
+    "RailingInnerPost": {
+      "member": "railingInnerPost",
+      "type": "API_RailingInnerPostType"
+    },
+    "RailingRail": {
+      "member": "railingRail",
+      "type": "API_RailingRailType"
+    },
+    "RailingToprail": {
+      "member": "railingToprail",
+      "type": "API_RailingToprailType"
+    },
+    "RailingHandrail": {
+      "member": "railingHandrail",
+      "type": "API_RailingHandrailType"
+    },
+    "RailingPanel": {
+      "member": "railingPanel",
+      "type": "API_RailingPanelType"
+    },
+    "RailingBaluster": {
+      "member": "railingBaluster",
+      "type": "API_RailingBalusterType"
+    },
+    "RailingBalusterSet": {
+      "member": "railingBalusterSet",
+      "type": "API_RailingBalusterSetType"
+    },
+    "RailingRailEnd": {
+      "member": "railingRailEnd",
+      "type": "API_RailingRailEndType"
+    },
+    "RailingHandrailEnd": {
+      "member": "railingHandrailEnd",
+      "type": "API_RailingRailEndType"
+    },
+    "RailingToprailEnd": {
+      "member": "railingToprailEnd",
+      "type": "API_RailingRailEndType"
+    },
+    "RailingRailConnection": {
+      "member": "railingRailConnection",
+      "type": "API_RailingRailConnectionType"
+    },
+    "RailingHandrailConnection": {
+      "member": "railingHandrailConnection",
+      "type": "API_RailingRailConnectionType"
+    },
+    "RailingToprailConnection": {
+      "member": "railingToprailConnection",
+      "type": "API_RailingRailConnectionType"
+    },
+    "RailingEndFinish": {
+      "member": "railingEndFinish",
+      "type": "API_RailingFinishType"
+    },
+    "CurtainWall": {
+      "member": "curtainWall",
+      "type": "API_CurtainWallType"
+    },
+    "CurtainWallSegment": {
+      "member": "cwSegment",
+      "type": "API_CWSegmentType"
+    },
+    "CurtainWallFrame": {
+      "member": "cwFrame",
+      "type": "API_CWFrameType"
+    },
+    "CurtainWallPanel": {
+      "member": "cwPanel",
+      "type": "API_CWPanelType"
+    },
+    "CurtainWallJunction": {
+      "member": "cwJunction",
+      "type": "API_CWJunctionType"
+    },
+    "CurtainWallAccessory": {
+      "member": "cwAccessory",
+      "type": "API_CWAccessoryType"
+    }
+  },
+  "structures": {
+    "API_StairType": [
+      {
+        "type": "double",
+        "name": "totalHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "topOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_LinkToSettings",
+        "name": "linkToSettings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "relativeTopStory",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "flightWidth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "stepNum",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nFPDMarkers",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nRCPDMarkers",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "treadNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "riserHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "treadDepth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "treadDepthLocked",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "totalHeightLocked",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "walkingLineOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_LinePositionID",
+        "name": "walkingLinePosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "extraTopTread",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "extraBottomTread",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "finishVisible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_LinePositionID",
+        "name": "baselinePosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "baselineOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairRulesData",
+        "name": "rules",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairTreadType",
+        "name": "tread",
+        "dimensions": [
+          "API_StairPartRoleNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairRiserType",
+        "name": "riser",
+        "dimensions": [
+          "API_StairPartRoleNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructureType",
+        "name": "structure",
+        "dimensions": [
+          "API_StairPartRoleNum",
+          "API_StairStructureSideNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairDisplayTypeID",
+        "name": "stairDisplayType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairLayoutData",
+        "name": "fpdLayout",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairLayoutData",
+        "name": "rcpdLayout",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairNumberingID",
+        "name": "numberingType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairDirectionID",
+        "name": "inputDirection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "uniformFinish",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "uniformMonolithAttributes",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "uniformLeftRightSideSupports",
+        "dimensions": [
+          "API_StairPartRoleNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "uniformDrainings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "structureVisibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructureSymbolData",
+        "name": "structSymbData",
+        "dimensions": [
+          "API_StairStructSymbTypeNum",
+          "API_StairStructSymbViewNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairMonolithStructureSymbolData",
+        "name": "monolithStructureSymbolData",
+        "dimensions": [
+          "API_StairStructSymbViewNum",
+          "API_StairStructSymbPartNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructureComponentSettingsVisibility",
+        "name": "structureVisibilityOnStories",
+        "dimensions": [
+          "API_StairStructSymbViewNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_StairWalkLineSymbPosID",
+        "name": "walkLineSymbPos",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairHeadroomData",
+        "name": "stairHeadroomData",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_LinkToSettings": [
+      {
+        "type": "short",
+        "name": "homeStoryDifference",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "newCreationMode",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairRulesData": [
+      {
+        "type": "double",
+        "name": "riserHeightMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "riserHeightMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "treadDepthMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "treadDepthMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "ruleMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "ruleMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "landingLengthMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "walkingLineOffsetMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "winderTurnOffsetMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "riserGoingRatioMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "riserGoingRatioMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "riserPlusGoingMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "riserPlusGoingMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "stairPitchMinValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "stairPitchMaxValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserHeightMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserHeightMaxApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "treadDepthMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "treadDepthMaxApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "ruleMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "ruleMaxApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "landingLengthMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "walkingLineOffsetMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "winderTurnOffsetMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserGoingRatioMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserGoingRatioMaxApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserPlusGoingMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "riserPlusGoingMaxApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "stairPitchMinApplied",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "stairPitchMaxApplied",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairTreadType": [
+      {
+        "type": "bool",
+        "name": "isCustom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairTreadNosingTypeID",
+        "name": "nosingType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "nosingValue",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "nosingSlant",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "offset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "thickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "libId",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "sequenceNumber",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "zOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPartRoleID",
+        "name": "role",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_StairRiserType": [
+      {
+        "type": "API_RiserPositionID",
+        "name": "riserPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RiserCrossSectID",
+        "name": "crossSect",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "angle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "offset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "thickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "libId",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "sequenceNumber",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPartRoleID",
+        "name": "role",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_StairStructureType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "libId",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "sequenceNumber",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isLanding",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_StairStructureTypeID",
+        "name": "structType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructBottomTypeID",
+        "name": "bottomType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "horizontalThickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "thickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPartRoleID",
+        "name": "role",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_StairStructureSideID",
+        "name": "side",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_StairLayoutData": [
+      {
+        "type": "API_StoryVisibility",
+        "name": "visibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isAutoOnStoryVisibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairGridTypeID",
+        "name": "gridTypeAbove",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairGridTypeID",
+        "name": "gridTypeTop",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairGridTypeID",
+        "name": "gridTypeMiddle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairGridTypeID",
+        "name": "gridTypeBottom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairGridTypeID",
+        "name": "gridTypeBelow",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStoryVisibilityID",
+        "name": "storyVisibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showWalkingLine",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showNumbering",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showUpDownText",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showDescription",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showStructure",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "breakLineAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "breakLineAngleNumberOfGoings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_BreakLineAngleTypeID",
+        "name": "breakLineAngleType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "breakLineDistance",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_BreakLinePositionTypeID",
+        "name": "breakLinePositionType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "upperBreakLineCustomPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "lowerBreakLineCustomPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "upperBreakLineNthRiserPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "lowerBreakLineNthRiserPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "overrideLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "overridePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "lineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "overrideSymbolFill",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "symbolFill",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "symbolFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "symbolFillBkgPen",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StoryVisibility": [
+      {
+        "type": "bool",
+        "name": "showOnHome",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showAllAbove",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "showAllBelow",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "showRelAbove",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "showRelBelow",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairStructureSymbolData": [
+      {
+        "type": "API_AttributeIndex",
+        "name": "visibleLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "visibleLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "hiddenLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "hiddenLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "visibleFillType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "visibleFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "visibleFillBackgroundPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "hiddenFillType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "hiddenFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "hiddenFillBackgroundPen",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairMonolithStructureSymbolData": [
+      {
+        "type": "API_AttributeIndex",
+        "name": "goingLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "goingLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "goingNosingLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "goingNosingLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "connectionLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "connectionLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "connectionDetailLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "connectionDetailLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "drainingFillType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "drainingFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "drainingFillBackGroundPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "contourLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "contourLinePen",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairStructureComponentSettingsVisibility": [
+      {
+        "type": "bool",
+        "name": "uniformSymbolRepresentationEnabled",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructureComponentSettingsVisibilityOnStory",
+        "name": "structureVisibilityOnStories",
+        "dimensions": [
+          "API_StairStructSymbRelevantStoriesNum"
+        ],
+        "writable": true
+      }
+    ],
+    "API_StairStructureComponentSettingsVisibilityOnStory": [
+      {
+        "type": "bool",
+        "name": "structureVisibility",
+        "dimensions": [
+          "API_StairStructSymbPartNum",
+          "API_StairStructSymbVisibilityNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "fillVisibility",
+        "dimensions": [
+          "API_StairStructSymbPartNum",
+          "API_StairStructSymbTypeNum"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_MonolithPartsVisibilityData",
+        "name": "monolithPartsVisibility",
+        "dimensions": [
+          "API_StairStructSymbPartNum"
+        ],
+        "writable": true
+      }
+    ],
+    "API_MonolithPartsVisibilityData": [
+      {
+        "type": "bool",
+        "name": "connectionVisible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "drainingVisible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "landingLineVisible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "structureGoingVisible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "structureGoingNosingVisible",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairHeadroomData": [
+      {
+        "type": "API_HeadroomGenerationModeID",
+        "name": "headroomMethod",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "headroomHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "headroomLeftOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "headroomRightOffset",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingType": [
+      {
+        "type": "API_LinkToSettings",
+        "name": "linkToSettings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingNodeType",
+        "name": "defNode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingSegmentType",
+        "name": "defSegment",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StoryVisibility",
+        "name": "visibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isAutoOnStoryVisibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nVertices",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "short",
+        "name": "referenceLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "contourPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nNodes",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nSegments",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "bottomOffset",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_RailingNodeType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "unifyPatterns",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isStatic",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingPostType",
+        "name": "defPost",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailEndType",
+        "name": "defRailEnd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailEndType",
+        "name": "defHandrailEnd",
+        "dimensions": [
+          "2"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailEndType",
+        "name": "defToprailEnd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailConnectionType",
+        "name": "defRailConnection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailConnectionType",
+        "name": "defHandrailConnection",
+        "dimensions": [
+          "2"
+        ],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailConnectionType",
+        "name": "defToprailConnection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "visiblePostNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "elevation",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "postOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nRailConnections",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nRailEnds",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "autoConnectionOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "tiltedPost",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "connectionOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "endingOffset",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingPostType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailingVerticalPosData",
+        "name": "verticalPosition",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingVerticalPosData": [
+      {
+        "type": "UInt32",
+        "name": "bottomRailIndex",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "topRailIndex",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingRailEndType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailEndTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailEndBaseConnectionID",
+        "name": "baseConnection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "firstExtrusionOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "firstExtrusionLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "filletRadius",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailEndFixtureConnectionID",
+        "name": "fixtureConnection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailEndArcAngleModeID",
+        "name": "arcAngleMode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "arcAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "arcRadius",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "secondExtrusionLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "thirdExtrusionLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailEndExtrusionModeID",
+        "name": "secondExtrusionMode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingFinishType",
+        "name": "finishDef",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingFinishType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_RailingRailConnectionType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailBaseBaseConnectionID",
+        "name": "baseConnection",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailConnectionTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "railEndOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "railEndFillet",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "firstExtrusionLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "secondExtrusionLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "horizontalFillet",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "gooseneckFillet",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "gooseneckOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "verticalBottomFillet",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "directFillet",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingSegmentType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "relativeSkewingAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRefLineLocationID",
+        "name": "refLineLocation",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "height",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "yOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "zOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "slantAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "skewAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingPatternType",
+        "name": "defPattern",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingHandrailType",
+        "name": "defDefaultHandrail",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingHandrailType",
+        "name": "defHandrails",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingToprailType",
+        "name": "defToprail",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailType",
+        "name": "defDefaultRail",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingRailType",
+        "name": "defRails",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingPatternType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailingDistributionData",
+        "name": "distribution",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingPanelType",
+        "name": "defPanel",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingBalusterSetType",
+        "name": "defBalusterSet",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingInnerPostType",
+        "name": "defInnerPost",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nPanels",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nBalusterSets",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nInnerPosts",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_RailingDistributionData": [
+      {
+        "type": "API_DistribTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_PatternAlignID",
+        "name": "alignment",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "length",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "patternAmount",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingPanelType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingFrameData",
+        "name": "frame",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingFrameData": [
+      {
+        "type": "double",
+        "name": "yOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "zTopOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "zBottomOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "xBeginOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "xEndOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "placeIndex",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailingVerticalPosData",
+        "name": "verticalPosition",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingBalusterSetType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailingFrameData",
+        "name": "frame",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingDistributionData",
+        "name": "distribution",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingBalusterType",
+        "name": "defBaluster",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nBalusters",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_RailingBalusterType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_RailingHorizontalPosData",
+        "name": "horizontalPosition",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingHorizontalPosData": [
+      {
+        "type": "double",
+        "name": "position",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isStretchable",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingInnerPostType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "doublePostOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingVerticalPosData",
+        "name": "verticalPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_RailingHorizontalPosData",
+        "name": "horizontalPosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "postNum",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingHandrailType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "doubleHandrail",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "horizontalOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "height",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingToprailType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RailingRailType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "relative",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "horizontalOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "height",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_CurtainWallType": [
+      {
+        "type": "API_ZoneRelID",
+        "name": "zoneRel",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "nominalWidth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "flipped",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "offset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "distanceInside",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "distanceOutside",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWBoundaryFramePosID",
+        "name": "boundaryFramePosition",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_LinkToSettings",
+        "name": "linkToSettings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StoryVisibility",
+        "name": "visibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isAutoOnStoryVisibility",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "storyRelLevel",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_ElemDisplayOptionsID",
+        "name": "displayOption",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_ElemProjectionModesID",
+        "name": "cutProjectionMode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_ElemProjectionModesID",
+        "name": "uncutProjectionMode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_ElemProjectionModesID",
+        "name": "overheadProjectionMode",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_ElemViewDepthLimitationsID",
+        "name": "viewDepthLimitation",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "overheadLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "overheadLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "uncutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "uncutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "frameCutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "frameCutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "panelCutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "panelCutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useFrameTypesAttributes",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "usePanelTypesAttributes",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenPen",
+        "name": "cutFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenPen",
+        "name": "cutFillBackgroundPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWPlacementID",
+        "name": "placementMethod",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_CWSegmentType",
+        "name": "segmentData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWFrameType",
+        "name": "cornerFrameData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWFrameType",
+        "name": "boundaryFrameData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWJunctionType",
+        "name": "junctionData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWAccessoryType",
+        "name": "accessoryData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "angle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "height",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "planeOffset",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nSegments",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nFrames",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nFrameDefaults",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nPanels",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nPanelDefaults",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nJunctions",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nAccessories",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_CWSegmentType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWSegmentCategoryID",
+        "name": "category",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "gridAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "negArc",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWSegmentTypeID",
+        "name": "segmentType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "contourNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "patternCellNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "begC",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "endC",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "gridOrigin",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "arcOrigin",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "extrusion",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_CWFrameType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "material",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useOwnMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "buildingMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "cutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "cutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "d",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "w",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "a1",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "a2",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "b1",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "b2",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "angle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWFrameObjectTypeID",
+        "name": "objectType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "unsigned short",
+        "name": "connPriority",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "classID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbolID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "hasSymbol",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "deleteFlag",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "defaultSubElem",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "segmentID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "joinedCWFramesBegCNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "joinedCWFramesEndCNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "assocCWPanelsNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "Int32",
+        "name": "libInd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "auxPanelDirsNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "Int32",
+        "name": "contourID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "begC",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "endC",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "orientation",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_CWJunctionType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWJunctionCategoryID",
+        "name": "category",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbolID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "hasSymbol",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "flipped",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "clampFramesNum",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "clampFrameOrientsNum",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "clampPanelsNum",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "libInd",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_CWAccessoryType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWAccessoryCategoryID",
+        "name": "category",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbolID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "hasSymbol",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "flipped",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "libInd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "refFrame",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_CWPanelType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "outerSurfaceMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "innerSurfaceMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "cutSurfaceMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "buildingMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "cutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "cutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "deleteFlag",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "defaultSubElem",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "segmentID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_CWPanelObjectTypeID",
+        "name": "objectType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "thickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_Guid",
+        "name": "symbolID",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "hasSymbol",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "hidden",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "libInd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "classID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "edgesNum",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "gridPolyIDsNum",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_StairPolylineEdgeData": [
+      {
+        "type": "API_StairPolyTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPolyGeometryTypeID",
+        "name": "geometryType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "isTop",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBottom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isFront",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBack",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "customId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_StairSegmentTypeID",
+        "name": "segmentType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isLocked",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairPolylineVertexData": [
+      {
+        "type": "API_StairPolyTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPolyGeometryTypeID",
+        "name": "geometryType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "isTop",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBottom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isFront",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBack",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "customId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_StairTurnTypeID",
+        "name": "turnType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "winderStepNumBackward",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "winderStepNumForward",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "symmetricalLandingOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "minLandingStartEdgeOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "minLandingEndEdgeOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "currLandingStartEdgeOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "currLandingEndEdgeOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairInnerWidthOffsetTypeID",
+        "name": "innerWidthOffsetType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairWinderNumTypeID",
+        "name": "numOfWindersType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairDLWinderNumTypeID",
+        "name": "dividedLandingNumOfWindersType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "dividedLandingFixedNumOfSteps",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairWinderID",
+        "name": "winderType",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_SideStairStructData": [
+      {
+        "type": "double",
+        "name": "width",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "heightAboveTread",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructHeightMeasureID",
+        "name": "heightMeasure",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_MonolithStairStructData": [
+      {
+        "type": "bool",
+        "name": "thinning",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "materialsChained",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "sideFill",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "buildingMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "monolithThickness",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "bottomOversize",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "topMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "leftMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "rightMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "bottomMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "cutLineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "cutLinePen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "lineType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenPen",
+        "name": "cutFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenPen",
+        "name": "cutFillBackgroundPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "surfaceMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "uniformDrainings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairStructureDrainingData",
+        "name": "draining",
+        "dimensions": [
+          "API_StairDrainSideNum"
+        ],
+        "writable": true
+      }
+    ],
+    "API_StairStructureDrainingData": [
+      {
+        "type": "bool",
+        "name": "enabled",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "width",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "offset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "horizontalDepth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "verticalDepth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "material",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairDrainSurfaceTypeID",
+        "name": "surfaceType",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_Coord": [
+      {
+        "type": "double",
+        "name": "x",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "y",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_Coord3D": [
+      {
+        "type": "double",
+        "name": "x",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "y",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "z",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_CWSegmentPatternData": [
+      {
+        "type": "API_CWSegmentPatternLogicID",
+        "name": "logic",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_CWSegmentGridOrigPosTypeID",
+        "name": "gridOriginType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "nPattern",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nFlexibleIDs",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "UInt32",
+        "name": "nDivisions",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "infillPanelID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "endWithID",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_CWSegmentPatternCellData": [
+      {
+        "type": "API_CWCellCrossingFrameTypeID",
+        "name": "crossingFrameType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "leftPanelID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "rightPanelID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "leftFrameID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "bottomFrameID",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "crossingFrameID",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_AssemblySegmentData": [
+      {
+        "type": "API_ModelElemStructureType",
+        "name": "modelElemStructureType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "buildingMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "circleBased",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "profileAttr",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "profileType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isHomogeneous",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "nominalWidth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "nominalHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isWidthAndHeightLinked",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "endWidth",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "endHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isEndWidthAndHeightLinked",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "relativeHomeStoryLevel",
+        "dimensions": [],
+        "writable": false
+      }
+    ],
+    "API_ColumnSegmentType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_AssemblySegmentData",
+        "name": "assemblySegmentData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "extrusionSurfaceMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "endsMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "materialsChained",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "venBuildingMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_VeneerTypeID",
+        "name": "venType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "venThick",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_BeamSegmentType": [
+      {
+        "type": "API_Guid",
+        "name": "owner",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "API_AssemblySegmentData",
+        "name": "assemblySegmentData",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "leftMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "topMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "rightMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "bottomMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "endsMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_OverriddenAttribute",
+        "name": "extrusionMaterial",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "materialsChained",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_AssemblySegmentCutData": [
+      {
+        "type": "API_AssemblySegmentCutTypeID",
+        "name": "cutType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "customAngle",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_AssemblySegmentSchemeData": [
+      {
+        "type": "API_AssemblySegmentLengthTypeID",
+        "name": "lengthType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "fixedLength",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "lengthProportion",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairBoundaryEdgeData": [
+      {
+        "type": "API_StairPolyTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPolyGeometryTypeID",
+        "name": "geometryType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "isTop",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBottom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isFront",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBack",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "customId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "visible",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_StairBoundaryVertexData": [
+      {
+        "type": "API_StairPolyTypeID",
+        "name": "type",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_StairPolyGeometryTypeID",
+        "name": "geometryType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "subElemId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "bool",
+        "name": "isTop",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBottom",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isFront",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "isBack",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "UInt32",
+        "name": "customId",
+        "dimensions": [],
+        "writable": false
+      },
+      {
+        "type": "double",
+        "name": "zValue",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_Tranmat": [
+      {
+        "type": "double",
+        "name": "tmx",
+        "dimensions": [
+          "12"
+        ],
+        "writable": true
+      }
+    ],
+    "API_ExtrudedShellData": [
+      {
+        "type": "double",
+        "name": "slantAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "shapePlaneTilt",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "begPlaneTilt",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "endPlaneTilt",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "begC",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord3D",
+        "name": "extrusionVector",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord",
+        "name": "shapeDirection",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RevolvedShellData": [
+      {
+        "type": "double",
+        "name": "slantAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "revolutionAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "distortionAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "segmentedSurfaces",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_ShellBaseSegmentTypeID",
+        "name": "segmentType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "segmentsByArc",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "Int32",
+        "name": "segmentsByCircle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Tranmat",
+        "name": "axisBase",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord",
+        "name": "distortionVector",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "begAngle",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_RuledShellData": [
+      {
+        "type": "API_Tranmat",
+        "name": "plane1",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Tranmat",
+        "name": "plane2",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_MorphingRuleID",
+        "name": "morphingRule",
+        "dimensions": [],
+        "writable": true
+      }
+    ],
+    "API_ZoneType": [
+      {
+        "type": "short",
+        "name": "pen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "catInd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useStampPens",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "refLineFlag",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "show_found_poly",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "roomBaseLev",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "roomHeight",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "roomTopOffset",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "roomFlThick",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "roomLSize",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "reducePercent",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "material",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "stampAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "fixedAngle",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "oneMat",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "floorFillPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "floorFillInd",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "floorFillBGPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "floorContLPen",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_AttributeIndex",
+        "name": "floorContLType",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useContourLine",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useLocalOrigo",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "use3DHatching",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "bool",
+        "name": "useFloorFill",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_LinkToSettings",
+        "name": "linkToSettings",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "short",
+        "name": "relativeTopStory",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord",
+        "name": "pos",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord",
+        "name": "refPos",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "API_Coord",
+        "name": "locOrigo",
+        "dimensions": [],
+        "writable": true
+      },
+      {
+        "type": "double",
+        "name": "fillAngle",
+        "dimensions": [],
+        "writable": true
+      }
+    ]
+  },
+  "enums": {
+    "API_BreakLineAngleTypeID": [
+      "APIBreakLineAngle_AngleToVertical",
+      "APIBreakLineAngle_AngleToHorizontal",
+      "APIBreakLineAngle_NumberOfGoings"
+    ],
+    "API_BreakLinePositionTypeID": [
+      "APIBreakLinePosition_FloorPlanCutPlaneHeight",
+      "APIBreakLinePosition_CustomHeight",
+      "APIBreakLinePosition_AtNthRiser"
+    ],
+    "API_CWAccessoryCategoryID": [
+      "APICWAccC_System",
+      "APICWAccC_Custom"
+    ],
+    "API_CWBoundaryFramePosID": [
+      "APICW_Boundary_Unknown",
+      "APICW_Boundary_OutSide",
+      "APICW_Boundary_Center",
+      "APICW_Boundary_Inside"
+    ],
+    "API_CWFrameObjectTypeID": [
+      "APICWFrObjectType_Invisible",
+      "APICWFrObjectType_GDL",
+      "APICWFrObjectType_InvisibleConnectedTurning",
+      "APICWFrObjectType_InvisibleConnectedStill"
+    ],
+    "API_CWJunctionCategoryID": [
+      "APICWJunC_System",
+      "APICWJunC_Custom"
+    ],
+    "API_CWPanelObjectTypeID": [
+      "APICWPaObjectType_Generic",
+      "APICWPaObjectType_GDL"
+    ],
+    "API_CWPlacementID": [
+      "APICW_Placement_AllGridPoints",
+      "APICW_Placement_Manual"
+    ],
+    "API_CWSegmentCategoryID": [
+      "APICWSeC_System",
+      "APICWSeC_Custom"
+    ],
+    "API_CWSegmentTypeID": [
+      "APICWSeT_Invalid",
+      "APICWSeT_Line",
+      "APICWSeT_Arc"
+    ],
+    "API_DistribTypeID": [
+      "APIDT_Divisions",
+      "APIDT_PatternLength",
+      "APIDT_BestDivisionByLength"
+    ],
+    "API_ElemDisplayOptionsID": [
+      "API_Standard",
+      "API_StandardWithAbstract",
+      "API_CutOnly",
+      "API_OutLinesOnly",
+      "API_AbstractAll",
+      "API_CutAll"
+    ],
+    "API_ElemProjectionModesID": [
+      "API_Symbolic",
+      "API_Projected",
+      "API_Hybrid"
+    ],
+    "API_ElemViewDepthLimitationsID": [
+      "API_ToFloorPlanRange",
+      "API_ToAbsoluteLimit",
+      "API_EntireElement"
+    ],
+    "API_HeadroomGenerationModeID": [
+      "APIHM_RightAngleToSlope",
+      "APIHM_VerticallyToSlope"
+    ],
+    "API_LinePositionID": [
+      "APILP_Left",
+      "APILP_Right",
+      "APILP_Center",
+      "APILP_Auto"
+    ],
+    "API_PatternAlignID": [
+      "APIPA_StartWithPattern",
+      "APIPA_StartFromCenter",
+      "APIPA_CenterAligned",
+      "APIPA_EndWithPattern"
+    ],
+    "API_RailBaseBaseConnectionID": [
+      "APIBB_Horizontal",
+      "APIBB_Tangential"
+    ],
+    "API_RailConnectionTypeID": [
+      "APICT_NoRailConnection",
+      "APICT_GooseneckRailConnection",
+      "APICT_DirectRailConnection"
+    ],
+    "API_RailEndArcAngleModeID": [
+      "APIAM_SetToVertical",
+      "APIAM_CustomAngle"
+    ],
+    "API_RailEndBaseConnectionID": [
+      "APIBC_Horizontal",
+      "APIBC_Tangential"
+    ],
+    "API_RailEndExtrusionModeID": [
+      "APIEM_CustomLength",
+      "APIEM_ToReferenceLine",
+      "APIEM_ToHandrailSibling"
+    ],
+    "API_RailEndFixtureConnectionID": [
+      "APIRC_SegmentPlane",
+      "APIRC_HorizontalRight",
+      "APIRC_HorizontalLeft"
+    ],
+    "API_RailEndTypeID": [
+      "APIRE_Extension",
+      "APIRE_Curve",
+      "APIRE_FullReturn",
+      "APIRE_ConnectWithDuplicate"
+    ],
+    "API_RailingRefLineLocationID": [
+      "APIRLL_Left",
+      "APIRLL_Center",
+      "APIRLL_Right"
+    ],
+    "API_RiserCrossSectID": [
+      "APIRCS_Simple",
+      "APIRCS_Slanted"
+    ],
+    "API_RiserPositionID": [
+      "APIRP_OnTread",
+      "APIRP_BehindTread"
+    ],
+    "API_StairDLWinderNumTypeID": [
+      "APIDWN_Max",
+      "APIDWN_Optimal",
+      "APIDWN_Fix",
+      "APIDWN_Uniform"
+    ],
+    "API_StairDirectionID": [
+      "APISD_Upward",
+      "APISD_Inverse"
+    ],
+    "API_StairDisplayTypeID": [
+      "APIStairDisplay_Custom",
+      "APIStairDisplay_ByModelViewOptions"
+    ],
+    "API_StairDrainSurfaceTypeID": [
+      "APIST_Stepped",
+      "APIST_Smooth"
+    ],
+    "API_StairGridTypeID": [
+      "APIStairGrid_NotRelevant",
+      "APIStairGrid_WithSingleBreaklineFull",
+      "APIStairGrid_NoBreaklineFull",
+      "APIStairGrid_BelowBreakline",
+      "APIStairGrid_AboveBreakline",
+      "APIStairGrid_MiddleBreakline",
+      "APIStairGrid_MiddleBreaklineFull",
+      "APIStairGrid_NoBreakMarkHidden",
+      "APIStairGrid_AboveBreakMarkHidden",
+      "APIStairGrid_BelowBreakMarkHidden",
+      "APIStairGrid_Multistory2DAllVisible",
+      "APIStairGrid_Multistory2DHiddenVisible",
+      "APIStairGrid_Multistory2DNoneVisibleHidden",
+      "APIStairGrid_WithBreakMarkAllVisible",
+      "APIStairGrid_WithBreakMarkHiddenVisible"
+    ],
+    "API_StairInnerWidthOffsetTypeID": [
+      "APIIWO_Min",
+      "APIIWO_Fix"
+    ],
+    "API_StairNumberingID": [
+      "APISN_Treads",
+      "APISN_Risers"
+    ],
+    "API_StairPartRoleID": [
+      "APISR_Run",
+      "APISR_Landing"
+    ],
+    "API_StairPolyGeometryTypeID": [
+      "APISG_Vertex",
+      "APISG_Edge",
+      "APISG_Surface"
+    ],
+    "API_StairPolyTypeID": [
+      "APISP_Undefined",
+      "APISP_BaseLine",
+      "APISP_LeftBoundary",
+      "APISP_RightBoundary",
+      "APISP_Tread",
+      "APISP_Riser",
+      "APISP_WalkingLine",
+      "APISP_FloorPlanSymb",
+      "APISP_BreakMark",
+      "APISP_DummyTreadLeading",
+      "APISP_DummyTreadTrailing"
+    ],
+    "API_StairSegmentTypeID": [
+      "APIST_StepsSegment",
+      "APIST_LandingSegment",
+      "APIST_DividedLandingSegment"
+    ],
+    "API_StairStoryVisibilityID": [
+      "APISSV_HomeStoryOnly",
+      "APISSV_HomeAndOneStoryUp",
+      "APISSV_HomeAndOneStoryDown",
+      "APISSV_HomeAndOneStoryUpAndDown",
+      "APISSV_OneStoryUp",
+      "APISSV_OneStoryDown",
+      "APISSV_AllStories",
+      "APISSV_AllRelevantStories",
+      "APISSV_AllRelevantAndOneStoryUp",
+      "APISSV_AllRelevantAndOneStoryDown"
+    ],
+    "API_StairStructBottomTypeID": [
+      "APISB_Stepped",
+      "APISB_Flat",
+      "APISB_Smooth"
+    ],
+    "API_StairStructHeightMeasureID": [
+      "APIHM_Perpendicular",
+      "APIHM_Vertical"
+    ],
+    "API_StairStructureSideID": [
+      "APISS_LeftSide",
+      "APISS_RightSide",
+      "APISS_UnderSide"
+    ],
+    "API_StairStructureTypeID": [
+      "APIST_Side",
+      "APIST_Monolith",
+      "APIST_BeamSupport",
+      "APIST_CantileveredSupport"
+    ],
+    "API_StairTreadNosingTypeID": [
+      "APITN_ByValue",
+      "APITN_BySlanting"
+    ],
+    "API_StairTurnTypeID": [
+      "APIST_NoTurn",
+      "APIST_LandingTurn",
+      "APIST_WinderTurn",
+      "APIST_DividedLandingTurn"
+    ],
+    "API_StairWalkLineSymbPosID": [
+      "APISP_Auto",
+      "APISP_Center",
+      "APISP_Custom"
+    ],
+    "API_StairWinderID": [
+      "APIWT_DINTurn",
+      "APIWT_NZETurn",
+      "APIWT_SIPTurn",
+      "APIWT_AGNTurn"
+    ],
+    "API_StairWinderNumTypeID": [
+      "APIWN_Min",
+      "APIWN_Fix"
+    ],
+    "API_ZoneRelID": [
+      "APIZRel_Boundary",
+      "APIZRel_ReduceArea",
+      "APIZRel_None",
+      "APIZRel_SubtractFromZone"
+    ],
+    "API_CWSegmentPatternLogicID": [
+      "APICWSePL_FixedSizes",
+      "APICWSePL_BestDivision",
+      "APICWSePL_NumberOfDivisions"
+    ],
+    "API_CWSegmentGridOrigPosTypeID": [
+      "APICWSeGridOrigin_StartWithPattern",
+      "APICWSeGridOrigin_StartFromCenter",
+      "APICWSeGridOrigin_AlignToCenter",
+      "APICWSeGridOrigin_EndWithPattern"
+    ],
+    "API_CWCellCrossingFrameTypeID": [
+      "APICWCFT_NoCrossingFrame",
+      "APICWCFT_FromBottomLeftToTopRight",
+      "APICWCFT_FromTopLeftToBottomRight"
+    ],
+    "API_ModelElemStructureType": [
+      "API_BasicStructure",
+      "API_CompositeStructure",
+      "API_ProfileStructure"
+    ],
+    "API_VeneerTypeID": [
+      "APIVeneer_Core",
+      "APIVeneer_Finish",
+      "APIVeneer_Other"
+    ],
+    "API_AssemblySegmentCutTypeID": [
+      "APIAssemblySegmentCut_Horizontal",
+      "APIAssemblySegmentCut_Vertical",
+      "APIAssemblySegmentCut_Custom"
+    ],
+    "API_AssemblySegmentLengthTypeID": [
+      "APIAssemblySegment_Fixed",
+      "APIAssemblySegment_Proportional"
+    ],
+    "API_ShellBaseSegmentTypeID": [
+      "APIShellBase_SegmentsByCircle",
+      "APIShellBase_SegmentsByArc"
+    ],
+    "API_MorphingRuleID": [
+      "APIMorphingRule_Paired",
+      "APIMorphingRule_Smooth"
+    ]
+  },
+  "dimensions": {
+    "API_Projection_YZ": 1,
+    "API_Projection_XZ": 2,
+    "API_Projection_XY": 3,
+    "API_Projection_Frontal": 4,
+    "API_Projection_Monometric": 5,
+    "API_Projection_Isometric": 6,
+    "API_Projection_Dimetric": 7,
+    "API_Projection_Perspective": 8,
+    "API_Projection_Bottom": 9,
+    "API_Projection_FrontalB": 10,
+    "API_Projection_MonometricB": 11,
+    "API_Projection_IzometricB": 12,
+    "API_Projection_DimetricB": 13,
+    "API_Projection_Parallel": 14,
+    "API_Projection_FreeAx": 15,
+    "API_StairPartRoleNum": 2,
+    "API_StairStructureSideNum": 3,
+    "API_StairDrainSideNum": 2,
+    "API_StairStructSymbTypeNum": 2,
+    "API_StairStructSymbViewNum": 2,
+    "API_StairStructSymbVisibilityNum": 4,
+    "API_StairStructSymbPartNum": 2,
+    "API_StairStructSymbRelevantStoriesNum": 6
+  },
+  "excludedTypes": [
+    "API_GridElemID"
+  ]
+}

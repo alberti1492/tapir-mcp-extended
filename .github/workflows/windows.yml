@@ -1,0 +1,64 @@
+name: Windows add-on and MCP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mcp:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies and package tooling
+        run: python -m pip install --require-hashes -r mcp-server/requirements.lock.txt
+      - name: Install server without network dependency resolution
+        run: python -m pip install --no-deps --no-build-isolation ./mcp-server
+      - name: Run MCP tests
+        run: python -m unittest discover -s mcp-server/tests -v
+      - name: Check all 316 commands and search catalogue offline
+        env:
+          ARCHICAD_MCP_TAPIR_VERSION: '1.8.0'
+        run: python mcp-server/scripts/check_catalog.py --output mcp-validation-windows.json
+      - name: Check installed portable launcher
+        env:
+          ARCHICAD_MCP_TAPIR_VERSION: '1.8.0'
+        run: archicad-mcp --check
+      - name: Build portable Python wheel
+        run: python -m build --no-isolation --wheel mcp-server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArchicadMCP-1.8.0-Windows
+          path: |
+            mcp-server/dist/*.whl
+            mcp-validation-windows.json
+            scripts/setup-windows.ps1
+            docs/WINDOWS.md
+          if-no-files-found: error
+  addon:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        ac: [29, 30]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build the Windows add-on
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -ArchicadVersion ${{ matrix.ac }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tapir-1.8.0-AC${{ matrix.ac }}-Windows
+          path: dist/*.zip
+          if-no-files-found: error
