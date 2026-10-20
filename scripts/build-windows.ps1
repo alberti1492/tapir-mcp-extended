@@ -15,7 +15,7 @@ if (-not $DevKitSupport) {
     if ($LASTEXITCODE -ne 0) { throw 'DevKit download failed.' }
     $DevKitSupport = Join-Path $DevKit 'Support'
 }
-if (-not (Test-Path (Join-Path $DevKitSupport 'Inc\APIEnvir.h')) ) { throw "Invalid DevKit Support directory: $DevKitSupport" }
+if (-not (Test-Path (Join-Path $DevKitSupport 'Inc\ACAPinc.h')) ) { throw "Invalid DevKit Support directory: $DevKitSupport" }
 # Resource compilation also invokes cl.exe and rc.exe. Run from a VS 2022 x64 Developer shell.
 if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) { throw 'Use an x64 Native Tools Command Prompt/Developer PowerShell for Visual Studio 2022 (v143).' }
 & cmake -S $AddOn -B $Build -G 'Visual Studio 17 2022' -A x64 -T v143 "-DAC_VERSION=$ArchicadVersion" "-DAC_API_DEVKIT_DIR=$DevKitSupport"

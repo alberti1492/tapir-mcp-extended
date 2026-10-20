@@ -4,7 +4,7 @@ Private cross-platform source distribution of the extended Tapir add-on and its 
 
 - **Add-on:** `archicad-addon/`, build ID `1.8.0-zone-fix-20261017.2`.
 - **MCP server:** `mcp-server/`, including 316 Tapir command schemas, command search, batch workflow instructions and native Zone quantity verification after Archicad becomes idle.
-- **Windows:** automatic AC29 and AC30 x64 builds in [Actions](../../actions); see [Windows installation](docs/WINDOWS.md).
+- **Windows:** automatic AC29 and AC30 x64 builds in [Actions](https://github.com/alberti1492/tapir-mcp-extended/actions); see [Windows installation](docs/WINDOWS.md).
 - **macOS:** build from the same source; see [Mac setup](docs/MACOS.md).
 
 The extension covers native settings/geometry for curtain walls, railings, stairs and other elements; profile and beam/column segment controls; GDL library authoring; saved-view Design Options; and Zone authoring. Coverage has limits: **all Archicad UI settings are not exposed**. See [capability matrix](development/API-MATRIX.md), [authoring support](development/AUTHORING-1.8.0.md), and [validation/limitations](development/VALIDATION-1.8.0.json).
