@@ -11,6 +11,10 @@ The extension covers native settings/geometry for curtain walls, railings, stair
 
 ## Download Windows builds
 
+**[Download the complete Windows test kit](packages/windows/Tapir_MCP_1.8.0_Windows_Testkit.zip)** from the repository (use **Download raw** on the file page). It includes AC29/AC30 x64 add-ons, the full MCP server, locked dependencies, setup script and START-HERE instructions. Extract the entire ZIP first. This committed copy remains available independently of Actions artifact retention.
+
+Windows compilation and MCP tests passed on 20 October 2026. [Checksums and evidence](development/WINDOWS-VALIDATION.json). **Live Windows Archicad modelling has not been tested.**
+
 Open **Actions → Windows add-on and MCP → latest successful run → Artifacts**. Download the add-on matching your Archicad major version. Extract the artifact and the contained add-on ZIP, then install the `.apx` through Archicad's Add-On Manager. The MCP wheel is platform-independent Python; `scripts/setup-windows.ps1` installs it from the checkout with locked dependencies.
 
 GitHub Actions must be enabled on this private repository. If no successful run exists, a Windows binary has **not** yet been produced. A successful compile is separate from live testing inside Windows Archicad.
