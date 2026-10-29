@@ -1,0 +1,28 @@
+{
+  "version": "1.9.0",
+  "buildId": "1.9.0-upstream-20261026.1-win20261029.1",
+  "archicadVersion": 29,
+  "architecture": "PE x64",
+  "nativeBuild": "passed",
+  "binarySha256": "70b95810d7789665d6eccd0c407602a55efa0169cd36598c96eee67263eb17a6",
+  "binaryBytes": 8219648,
+  "tests": {
+    "MCP-TESTS": {
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "NATIVE-SCHEMA-TESTS": {
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "mcpVersion": "0.6.7+tapir190.1",
+  "sourceCommit": "ef8f2f5be236d62d14c215ca1faccc89bda0a3fb",
+  "workflowRun": "40864710551",
+  "windowsLiveModelTests": "not performed",
+  "componentsPrototypeIncluded": false
+}

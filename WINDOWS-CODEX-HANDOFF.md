@@ -1,3 +1,7 @@
+# Ready package now available
+
+The Windows build passed. You may install the complete `packages/windows/Tapir_1.9.0_AC29_Windows_MCP_0.6.7_Extended_20261029.zip` directly instead of compiling. Extract it into a permanent directory and follow its `START-HERE.md`. It contains the built `.apx`, updated MCP, full source and scripts. See `development/WINDOWS-190-VALIDATION.json`. Live Windows model verification remains outstanding. Instructions below allow rebuilding the exact snapshot.
+
 # Windows Codex handoff — Tapir 1.9.0 / Archicad 29
 
 This dedicated build branch contains the exact portable native/MCP source snapshot in `build-inputs.zip`. The older loose files inherited from main are historical 1.8.0; do not build those. Extract this archive and work inside `kit/`.
