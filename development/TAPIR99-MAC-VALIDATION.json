@@ -1,0 +1,26 @@
+{
+  "version": "99.0",
+  "nativeBuildId": "99.0-20261101.1",
+  "upstreamCommit": "dd339fcc8a1d2439a6c10fe1d95bd7f7090a7fc2",
+  "nativeMacBuild": "passed",
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "macSignature": "ad-hoc verified",
+  "nativeMacSha256": "a974a8796c0dfb255506d889e153010c28a51c3c45da25f6db7fd27247d0a765",
+  "mcpVersion": "99.0.0",
+  "nativeCommands": 576,
+  "officialCommands": 54,
+  "workflowDispatchers": 1,
+  "totalDispatchKeys": 631,
+  "mcpTestsPassed": 190,
+  "nativeSchemaTestsPassed": 24,
+  "nativeSubtestsPassed": 29,
+  "sourceCatalogParity": "576 unique registrations and schemas",
+  "mcpStdio": "seven tools; bulk schema lookup and batch discovery passed",
+  "live99ModelTests": "pending user native reload; current Archicad Library Manager modal blocks fresh API calls",
+  "componentsPrototypeIncluded": false,
+  "archicadRestartedByAgent": false,
+  "performanceBenchmark": "not performed; batch executor reduces tool round trips without parallelizing native geometry"
+}

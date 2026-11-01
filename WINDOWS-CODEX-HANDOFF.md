@@ -1,3 +1,7 @@
+## Ready-made installation package
+
+The Windows99.0 build and final MCP tests passed. You may install packages/windows/Tapir_99.0_AC29_Windows_MCP_20261101.zip directly, without compiling. Extract it into a permanent directory and follow START-HERE.md. Live model testing remains outstanding. Instructions below support rebuilding the exact source.
+
 # Windows Codex handoff — Tapir 99.0 / MCP 99.0.0
 
 Repository: alberti1492/tapir-mcp-extended. Branch: **build/tapir-99.0-20261101**.
