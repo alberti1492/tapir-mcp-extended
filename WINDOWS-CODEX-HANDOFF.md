@@ -1,6 +1,6 @@
-## Ready-made installation package
+## Ready Windows package
 
-The Windows99.0 build and final MCP tests passed. You may install packages/windows/Tapir_99.0_AC29_Windows_MCP_20261101.zip directly, without compiling. Extract it into a permanent directory and follow START-HERE.md. Live model testing remains outstanding. Instructions below support rebuilding the exact source.
+You may install packages/windows/Tapir_99.0_AC29_Windows_MCP_20261101.zip directly. Extract into a permanent folder and follow START-HERE.md. Native compilation and190 MCP tests passed; live modelling remains to be verified. Mac host sources are included for reproducibility, but Windows excludes that Mac-only Components UI.
 
 # Windows Codex handoff — Tapir 99.0 / MCP 99.0.0
 
@@ -17,4 +17,4 @@ Repository: alberti1492/tapir-mcp-extended. Branch: **build/tapir-99.0-20261101*
 
 Use archicad_get_command_schemas once for all planned steps, arrays per element type, then workflow_execute_batch to reduce agent round trips. Batches hold a shared port lock across all steps, validate all parameters upfront, stop on failure/uncertainty and never retry writes. They are NOT atomic. A lost response requires retained-job/model inspection, not repeating the plan. Separate dependent stages requiring newly created IDs.
 
-Shared locks coordinate compatible99.0 MCP processes; manual UI and unrelated API clients remain outside this coordination. No parallel geometry execution within one Archicad instance is promised. Windows live model tests have not been performed at handoff time. Components prototype is excluded. Never include project files, tokens/credential-bearing URLs, complete user configs, .venv or DevKits in uploads/packages. Do not send/receive Teamwork or restart/open Archicad without user permission.
+Shared locks coordinate compatible99.0 MCP processes; manual UI and unrelated API clients remain outside this coordination. No parallel geometry execution within one Archicad instance is promised. Windows live model tests have not been performed at handoff time. The Components prototype is retained unchanged in the Mac binary, with known issues; it is excluded on Windows. Never include project files, tokens/credential-bearing URLs, complete user configs, .venv or DevKits in uploads/packages. Do not send/receive Teamwork or restart/open Archicad without user permission.

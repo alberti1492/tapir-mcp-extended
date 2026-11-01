@@ -25,7 +25,9 @@
     "sourceCommit": "3d8d605eb186e99aa2bf7c2f5250a6886e9871bd",
     "workflowRun": "41308549783",
     "windowsLiveModelTests": "not performed",
-    "componentsPrototypeIncluded": false
+    "componentsPrototypeIncluded": false,
+    "documentationAmendedAfterCI": true,
+    "testedNativeAndPythonCodeUnchanged": true
   },
   "nativeReuse": {
     "nativeBuildSourceRun": 41307942577,

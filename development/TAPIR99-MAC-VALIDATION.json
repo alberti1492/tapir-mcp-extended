@@ -8,7 +8,7 @@
     "arm64"
   ],
   "macSignature": "ad-hoc verified",
-  "nativeMacSha256": "a974a8796c0dfb255506d889e153010c28a51c3c45da25f6db7fd27247d0a765",
+  "nativeMacSha256": "deda5a0040da9b174f5e4cdbb0563abfc62fb5c79981f9e2693a78a9a61fa248",
   "mcpVersion": "99.0.0",
   "nativeCommands": 576,
   "officialCommands": 54,
@@ -20,7 +20,8 @@
   "sourceCatalogParity": "576 unique registrations and schemas",
   "mcpStdio": "seven tools; bulk schema lookup and batch discovery passed",
   "live99ModelTests": "pending user native reload; current Archicad Library Manager modal blocks fresh API calls",
-  "componentsPrototypeIncluded": false,
+  "componentsPrototypeIncluded": true,
+  "componentsPrototypeKnownIssues": "unique/edit/explode/CMD+K remain unresolved; retained unchanged",
   "archicadRestartedByAgent": false,
   "performanceBenchmark": "not performed; batch executor reduces tool round trips without parallelizing native geometry"
 }
