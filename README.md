@@ -1,15 +1,15 @@
-# Ready Windows AC29 package
+# Tapir 99.0 + MCP 99.0.0
 
-**Windows build succeeded on 29 October 2026.** [Download the complete installation ZIP](packages/windows/Tapir_1.9.0_AC29_Windows_MCP_0.6.7_Extended_20261029.zip) (open the file and choose **Download raw**). Extract it fully and follow `START-HERE.md`. This copy is committed and does not expire with Actions artifacts.
+Custom fork of upstream main **dd339fcc8a1d2439a6c10fe1d95bd7f7090a7fc2** (31 October 2026) with our native extensions retained. Native build ID **99.0-20261101.1**.
 
-Validated on Windows: native AC29 x64 compilation, 180 MCP tests, 24 native contract tests with 29 subtests, catalog validation, wheel build, PE x64 header and archive checks. [Build evidence](development/WINDOWS-190-VALIDATION.json) and [workflow](https://github.com/alberti1492/tapir-mcp-extended/actions/runs/40864710551). **Live Windows Archicad modelling has not yet been tested.** The unfinished Mac-only Components prototype is excluded.
+**Use build-inputs.zip or the packaged 99.0 downloads, not the inherited loose 1.8.0 directories in this build branch.** The source archive includes native source, the full MCP, locked dependencies, build/setup scripts, provenance and START-HERE.md.
 
-# Tapir 1.9.0 — AC29 Windows + extended MCP
+[Windows/Codex handoff](WINDOWS-CODEX-HANDOFF.md). [Windows workflow](https://github.com/alberti1492/tapir-mcp-extended/actions/workflows/windows99.yml).
 
-This is an isolated Windows build branch. **Use `build-inputs.zip`, not the inherited loose 1.8.0 source directories.** The archive contains the matching native Tapir 1.9.0 source, updated MCP `0.6.7+tapir190.1`, locked dependencies, setup/build scripts and installation instructions.
+- 576 native Tapir commands +54 official wrappers +1 prepared batch dispatcher =631 searchable dispatch keys.
+- Bulk schema lookup, ordered batches, background jobs, images and paging; shared per-port OS locks across compatible MCP processes; a cached native-build guard; retained Zone quantity verification.
+- Batch input is validated upfront. Batches are sequential and **not atomic**; completed native steps remain committed on failure. Never replay uncertain writes.
+- The unfinished Mac-only Components prototype is excluded and remains unresolved.
+- Windows live model testing is separate from native compilation and automated tests. Source/catalog presence does not prove all commands are available in AC29.
 
-Read [WINDOWS-CODEX-HANDOFF.md](WINDOWS-CODEX-HANDOFF.md) for Windows Codex instructions.
-
-The [Windows package workflow](https://github.com/alberti1492/tapir-mcp-extended/actions/workflows/windows190.yml) builds and tests a ready-to-install package. Download the artifact `Tapir-1.9.0-AC29-Windows-MCP-Extended` from a successful run. Build success is separate from live testing inside Windows Archicad.
-
-The 452-command native Tapir source matches the Mac 1.9.0 build. The separate unfinished Mac-only Components prototype is excluded. No existing model is modified by the build workflow.
+No scripts in this package start/restart Archicad, send/receive Teamwork or include user project data/configuration. Follow START-HERE.md after extraction. Keep the old add-on/configuration for rollback.
