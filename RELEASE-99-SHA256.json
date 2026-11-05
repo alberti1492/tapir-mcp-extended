@@ -1,5 +1,5 @@
 {
-  "packages/mac/Tapir_99.0_AC29_Mac.zip": "30371c3c8f7b9224e769795565f587559c9afb6620041b05c40f224f8944aef8",
-  "packages/windows/Tapir_99.0_AC29_Windows_MCP_20261101.zip": "602160f5d5fd43f0f53e922423c0c4eb2e0c3b487ce184b8248352d8fcd57719",
-  "build-inputs.zip": "37d862b0682ef508224f184bffdd00dc85da61384eb44435886ca9683c3197d3"
+  "packages/windows/Tapir_99.0_AC29_Windows_MCP_20261105.zip": "d06f07b735461ecc98744df0c1b45a744e6f5130216abd26cfbf067d03f9b54b",
+  "packages/mac/Tapir_99.0_AC29_Mac_MCP_20261105.zip": "bce190692a3ddf036289fe304975d616584bd9c2c010c7ba4ce506f668d31b59",
+  "build-inputs.zip": "7b74f59d542edebde120628b5c3c8e63f5d314c72eb5e41d9ceea21c0743ecf7"
 }

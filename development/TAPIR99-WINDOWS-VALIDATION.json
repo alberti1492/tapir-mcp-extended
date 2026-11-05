@@ -1,38 +1,28 @@
 {
-  "finalPackage": {
-    "version": "99.0",
-    "buildId": "99.0-20261101.1",
-    "archicadVersion": 29,
-    "architecture": "PE x64",
-    "nativeBuild": "passed",
-    "binarySha256": "15f66b5c2ee04b2bde38b05fcefbaa6e5bd309075653ec06e70bad81b2806f3c",
-    "binaryBytes": 10366464,
-    "tests": {
-      "MCP-TESTS": {
-        "tests": 190,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0
-      },
-      "NATIVE-SCHEMA-TESTS": {
-        "tests": 53,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0
-      }
+  "version": "99.0",
+  "buildId": "99.0-20261105.1",
+  "archicadVersion": 29,
+  "architecture": "PE x64",
+  "nativeBuild": "passed",
+  "binarySha256": "78bbc62e3f7a8c07c0d4560d5e3c6bc1d253f8091b91c8a78a2964e04212bd5f",
+  "binaryBytes": 11409408,
+  "tests": {
+    "MCP-TESTS": {
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    "mcpVersion": "99.0.0",
-    "sourceCommit": "3d8d605eb186e99aa2bf7c2f5250a6886e9871bd",
-    "workflowRun": "41308549783",
-    "windowsLiveModelTests": "not performed",
-    "componentsPrototypeIncluded": false,
-    "documentationAmendedAfterCI": true,
-    "testedNativeAndPythonCodeUnchanged": true
+    "NATIVE-SCHEMA-TESTS": {
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
   },
-  "nativeReuse": {
-    "nativeBuildSourceRun": 41307942577,
-    "nativeSourceFilesCompared": 606,
-    "allBytesIdentical": true,
-    "binarySha256": "15f66b5c2ee04b2bde38b05fcefbaa6e5bd309075653ec06e70bad81b2806f3c"
-  }
+  "mcpVersion": "99.0.1",
+  "sourceCommit": "2658a80d7a7e81abfd61527630393ac1484760cd",
+  "workflowRun": "42104265232",
+  "windowsLiveModelTests": "not performed",
+  "componentsPrototypeIncluded": false
 }
