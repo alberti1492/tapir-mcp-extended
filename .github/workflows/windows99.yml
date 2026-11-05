@@ -1,12 +1,11 @@
 name: Tapir 99.0 AC29 Windows package
 on:
   push:
-    branches: ['build/tapir-99.0-20261101']
+    branches: ['build/tapir-99.0-20261105']
     paths: ['build-inputs.zip', '.github/workflows/windows99.yml']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   windows-package:
     runs-on: windows-2022
@@ -42,32 +41,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Catalog check failed' }
           archicad-mcp --check
           if ($LASTEXITCODE -ne 0) { throw 'Launcher check failed' }
-      - name: Download previously compiled native artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: Tapir-99.0-AC29-Windows-MCP
-          run-id: 41307942577
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: previous-build
-      - name: Reuse native binary only after exact source and hash comparison
-        shell: python
-        run: |
-          from pathlib import Path
-          import zipfile, hashlib, json
-          archive=next(Path('previous-build').glob('*.zip'))
-          with zipfile.ZipFile(archive) as z:
-              previous=json.loads(z.read('BUILD-VALIDATION.json'))
-              assert previous['nativeBuild']=='passed'
-              old={n for n in z.namelist() if n.startswith('archicad-addon/') and not n.endswith('/')}
-              current={str(p.relative_to('kit')).replace('\\','/') for p in Path('kit/archicad-addon').rglob('*') if p.is_file() and '__pycache__' not in p.parts and '.pytest_cache' not in p.parts}
-              assert old==current, 'Native source inventory differs; full recompilation required.'
-              for name in current:
-                  assert z.read(name)==(Path('kit')/name).read_bytes(), 'Native source changed: '+name
-              binary=z.read('addon/TapirAddOn_AC29_Win.apx')
-              assert hashlib.sha256(binary).hexdigest()==previous['binarySha256']
-              Path('kit/addon').mkdir(exist_ok=True)
-              Path('kit/addon/TapirAddOn_AC29_Win.apx').write_bytes(binary)
-              Path('kit/NATIVE-REUSE-VALIDATION.json').write_text(json.dumps({'nativeBuildSourceRun':41307942577,'nativeSourceFilesCompared':len(current),'allBytesIdentical':True,'binarySha256':previous['binarySha256']},indent=2))
+      - name: Compile Archicad 29 x64 add-on
+        shell: pwsh
+        run: ./kit/scripts/build-windows.ps1
       - name: Build portable MCP wheel
         shell: pwsh
         run: |
@@ -88,10 +64,10 @@ jobs:
               suites=ET.parse(kit/(name+'.xml')).getroot().findall('testsuite')
               tests[name]={k:sum(int(s.get(k,'0')) for s in suites) for k in ['tests','failures','errors','skipped']}
               assert tests[name]['failures']==tests[name]['errors']==0
-          report={'version':'99.0','buildId':'99.0-20261101.1','archicadVersion':29,'architecture':'PE x64','nativeBuild':'passed','binarySha256':hashlib.sha256(data).hexdigest(),'binaryBytes':len(data),'tests':tests,'mcpVersion':'99.0.0','sourceCommit':os.environ['GITHUB_SHA'],'workflowRun':os.environ['GITHUB_RUN_ID'],'windowsLiveModelTests':'not performed','componentsPrototypeIncluded':False}
+          report={'version':'99.0','buildId':'99.0-20261105.1','archicadVersion':29,'architecture':'PE x64','nativeBuild':'passed','binarySha256':hashlib.sha256(data).hexdigest(),'binaryBytes':len(data),'tests':tests,'mcpVersion':'99.0.1','sourceCommit':os.environ['GITHUB_SHA'],'workflowRun':os.environ['GITHUB_RUN_ID'],'windowsLiveModelTests':'not performed','componentsPrototypeIncluded':False}
           (kit/'BUILD-VALIDATION.json').write_text(json.dumps(report,indent=2)+'\n')
           out=Path('dist');out.mkdir(exist_ok=True)
-          archive=out/'Tapir_99.0_AC29_Windows_MCP_20261101.zip'
+          archive=out/'Tapir_99.0_AC29_Windows_MCP_20261105.zip'
           excluded={'.venv','__pycache__','.pytest_cache','build','.runtime','.git'}
           with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
               for p in sorted(kit.rglob('*')):
