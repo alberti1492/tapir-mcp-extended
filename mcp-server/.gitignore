@@ -1,5 +1,19 @@
-.venv/
+# Python-generated files
 __pycache__/
-*.pyc
-.claude/settings.local.json
+*.py[oc]
+build/
 dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+/.env
+
+# Packed desktop extensions
+*.mcpb
+
+# Local MCP runtime data and test caches
+.runtime/
+.pytest_cache/
+.ruff_cache/

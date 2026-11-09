@@ -11,13 +11,6 @@ GS::Optional<GS::ObjectState> Apply (API_Element& element, API_Element& mask, AP
     UInt64& memoMask, bool& changed, const Stories& stories, const GS::ObjectState& settings, bool creating);
 }
 
-class CreateRailingsCommand : public CreateElementsCommandBase {
-public:
-    CreateRailingsCommand ();
-    GS::Optional<GS::UniString> GetInputParametersSchema () const override;
-    GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element&, API_ElementMemo&, const Stories&, const GS::ObjectState&) const override;
-};
-
 class ModifyNativeElementsCommandBase : public CommandBase {
 public:
     ModifyNativeElementsCommandBase (const GS::String& name, API_ElemTypeID type);
@@ -29,18 +22,18 @@ private:
     GS::String name;
     API_ElemTypeID type;
 };
-class ModifyStairsCommand : public ModifyNativeElementsCommandBase {
-public: ModifyStairsCommand ();
+class ModifyNativeStairsCommand : public ModifyNativeElementsCommandBase {
+public: ModifyNativeStairsCommand ();
     GS::String GetName () const override;
     GS::Optional<GS::UniString> GetInputParametersSchema () const override;
 };
-class ModifyRailingsCommand : public ModifyNativeElementsCommandBase {
-public: ModifyRailingsCommand ();
+class ModifyNativeRailingsCommand : public ModifyNativeElementsCommandBase {
+public: ModifyNativeRailingsCommand ();
     GS::String GetName () const override;
     GS::Optional<GS::UniString> GetInputParametersSchema () const override;
 };
-class ModifyCurtainWallsCommand : public ModifyNativeElementsCommandBase {
-public: ModifyCurtainWallsCommand ();
+class ModifyNativeCurtainWallsCommand : public ModifyNativeElementsCommandBase {
+public: ModifyNativeCurtainWallsCommand ();
     GS::String GetName () const override;
     GS::Optional<GS::UniString> GetInputParametersSchema () const override;
 };

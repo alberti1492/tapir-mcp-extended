@@ -11,7 +11,7 @@ GS::Optional<GS::UniString> SetZoneSettingsCommand::GetInputParametersSchema () 
 GS::String GetZoneLabelingSettingsCommand::GetName () const { return "GetZoneLabelingSettings"; }
 GS::Optional<GS::UniString> GetZoneLabelingSettingsCommand::GetInputParametersSchema () const { return R"({"type":"object","properties":{},"additionalProperties":false})"; }
 GS::String SetZoneLabelingSettingsCommand::GetName () const { return "SetZoneLabelingSettings"; }
-GS::Optional<GS::UniString> SetZoneLabelingSettingsCommand::GetInputParametersSchema () const { return R"({"type":"object","properties":{"enabled":{"type":"boolean"},"favoriteName":{"type":"string","minLength":1}},"required":["enabled"],"additionalProperties":false})"; }
+GS::Optional<GS::UniString> SetZoneLabelingSettingsCommand::GetInputParametersSchema () const { return R"({"type":"object","properties":{"enabled":{"type":"boolean","description":"Local parameter name for automatic Zone labeling."},"automaticLabeling":{"type":"boolean","description":"Upstream alias for enabled; supply exactly one of these two names."},"favoriteName":{"type":"string","minLength":1}},"additionalProperties":false,"allOf":[{"oneOf":[{"required":["enabled"]},{"required":["automaticLabeling"]}]}]})"; }
 #ifdef ServerMainVers_2900
 namespace {
 using namespace NativeBinding;
@@ -68,7 +68,7 @@ GS::ObjectState ZoneAuthoringCommandBase::Execute (const GS::ObjectState& input,
  if (name == "GetZoneLabelingSettings" || name == "SetZoneLabelingSettings") {
   auto settings = ACAPI::CreateZoneLabelingSettings (); bool requested = false; GS::UniString favorite;
   if (name == "SetZoneLabelingSettings") {
-   if (!input.Get ("enabled", requested) || (input.Contains ("favoriteName") && (!input.Get ("favoriteName", favorite) || favorite.IsEmpty ()))) return CreateErrorResponse (APIERR_BADPARS, "Invalid labeling settings.");
+   if ((input.Contains ("enabled") == input.Contains ("automaticLabeling")) || !(input.Get ("enabled", requested) || input.Get ("automaticLabeling", requested)) || (input.Contains ("favoriteName") && (!input.Get ("favoriteName", favorite) || favorite.IsEmpty ()))) return CreateErrorResponse (APIERR_BADPARS, "Invalid labeling settings.");
    auto change = settings.Modify ([&] (ACAPI::ZoneLabelingSettings::Modifier& modifier) -> ACAPI::Result<void> {
     if (input.Contains ("favoriteName")) { auto result = modifier.SetSelectedFavorite (favorite); if (result.IsErr ()) return result; }
     modifier.SetAutomaticLabeling (requested); return ACAPI::Ok ();

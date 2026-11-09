@@ -20,7 +20,7 @@ stops the script with an error naming the function, so an unsupported
 construct can never produce silently wrong docs - extend the interpreter (or
 simplify the schema code) when that happens. Preprocessor conditions on
 ServerMainVers_NNNN / AC_VERSION are resolved for the newest supported
-Archicad version (the newest one build_all_win.bat builds), the one the
+Archicad version (the newest one in archicad-addon/devkits.json), the one the
 docs are generated with.
 
 Usage: python tools/generate_addon_docs.py [--check]
@@ -38,7 +38,7 @@ REPO_ROOT = os.path.dirname (os.path.dirname (os.path.abspath (__file__)))
 SOURCES_DIR = os.path.join (REPO_ROOT, 'archicad-addon', 'Sources')
 COMMON_SCHEMA_FILE = os.path.join (SOURCES_DIR, 'RFIX', 'Images', 'CommonSchemaDefinitions.json')
 DOCS_DIR = os.path.join (REPO_ROOT, 'docs', 'archicad-addon')
-BUILD_ALL_SCRIPT = os.path.join (REPO_ROOT, 'archicad-addon', 'Tools', 'build_all_win.bat')
+DEVKITS_JSON = os.path.join (REPO_ROOT, 'archicad-addon', 'devkits.json')
 
 
 DOCUMENTED_METHODS = ('GetName', 'GetInputParametersSchema', 'GetRawResponseSchema')
@@ -60,9 +60,9 @@ def WriteText (path, content):
 
 
 def GetDocsArchicadVersion ():
-    versions = [int (v) for v in re.findall (r'-DAC_VERSION=(\d+)', ReadText (BUILD_ALL_SCRIPT))]
+    versions = [devkit['archicad'] for devkit in json.loads (ReadText (DEVKITS_JSON))['devkits']]
     if not versions:
-        raise GeneratorError ('No Archicad versions found in ' + BUILD_ALL_SCRIPT)
+        raise GeneratorError ('No Archicad versions found in ' + DEVKITS_JSON)
     return max (versions)
 
 
@@ -227,6 +227,8 @@ class Sources:
         pattern = re.compile (r'(?<![\w:])' + re.escape (qualifiedName).replace ('::', r'\s*::\s*') + r'\s*\(([^()]*)\)\s*(?:const\s*)?(?:override\s*)?\{')
         found = []
         for text in texts:
+            if qualifiedName.split ("::")[0] not in text:
+                continue
             for m in pattern.finditer (text):
                 # skip calls: a definition is preceded by its return type
                 before = text[max (0, m.start () - 200):m.start ()].rstrip ()
@@ -610,7 +612,7 @@ def Printf (fmt, args):
 def GetCommandName (sources, interpreter, className):
     # Commands sharing a base class pass their name to its constructor, which
     # the base GetName returns; the others return it from their own GetName.
-    m = re.search (re.escape (className) + r'\s*::\s*' + re.escape (className) + r'\s*\(\s*\)\s*:\s*(\w+)\s*\(\s*"([^"]+)"', sources.allCpp)
+    m = re.search (re.escape (className) + r'\s*::\s*' + re.escape (className) + r'\s*\(\s*\)\s*:\s*(\w+)\s*\(\s*"([^"]+)"', "\n".join (text for text in sources.cpp.values () if className in text))
     if m and m.group (1) != 'CommandBase':
         return m.group (2)
     name = interpreter.CallMethod (className, 'GetName')

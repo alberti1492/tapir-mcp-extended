@@ -1,0 +1,16 @@
+{
+  "version": "99.0",
+  "buildId": "99.0-20261109.1",
+  "upstreamCommit": "bb71abf12f37273f47a9ea0f3daeabae0578225d",
+  "upstreamSourceVersion": "2.0.0",
+  "nativeCommands": 806,
+  "mcpVersion": "99.0.2",
+  "mcpBase": "SzamosiMate/tapir-archicad-MCP v0.6.8",
+  "customBase": "99.0-20261105.1",
+  "componentsPrototypeIncluded": {
+    "mac": true,
+    "windows": false
+  },
+  "componentsPrototypeStatus": "Mac hosted module retained unchanged; known issues not fixed",
+  "multiConn": "0.9.7"
+}

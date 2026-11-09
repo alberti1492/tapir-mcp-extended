@@ -1,13 +1,16 @@
 {
-  "tapirUpstream": "https://github.com/ENZYME-APD/tapir-archicad-automation",
-  "baseCommit": "1a48a26ddd7d526a1e171f6a070f507fa5be47e4",
-  "localVersion": "1.8.0",
-  "buildId": "1.8.0-zone-fix-20261017.2",
-  "mcpUpstream": "https://github.com/lgradisar/archicad-mcp",
-  "snapshotDate": "2026-10-20",
-  "notes": [
-    "Local development version; not an upstream release.",
-    "Tapir and MCP licences retained separately.",
-    "No project models, SDKs, credentials, environments or historical binary build directories included."
-  ]
+  "version": "99.0",
+  "buildId": "99.0-20261109.1",
+  "upstreamCommit": "bb71abf12f37273f47a9ea0f3daeabae0578225d",
+  "upstreamSourceVersion": "2.0.0",
+  "nativeCommands": 806,
+  "mcpVersion": "99.0.2",
+  "mcpBase": "SzamosiMate/tapir-archicad-MCP v0.6.8",
+  "customBase": "99.0-20261105.1",
+  "componentsPrototypeIncluded": {
+    "mac": true,
+    "windows": false
+  },
+  "componentsPrototypeStatus": "Mac hosted module retained unchanged; known issues not fixed",
+  "multiConn": "0.9.7"
 }

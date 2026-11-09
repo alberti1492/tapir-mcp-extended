@@ -1,31 +1,23 @@
 [CmdletBinding()]
-param(
-    [ValidateSet(29,30)][int]$ArchicadVersion = 29,
-    [string]$DevKitSupport = '',
-    [ValidateSet('Release','RelWithDebInfo')][string]$Configuration = 'RelWithDebInfo'
-)
+param([string]$DevKitSupport = '')
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent
 $AddOn = Join-Path $Root 'archicad-addon'
-$Build = Join-Path $Root "build\windows-ac$ArchicadVersion"
+$Build = Join-Path $Root 'build/windows-ac29'
 if (-not $DevKitSupport) {
-    $DevKit = Join-Path $Root "build\devkits\AC$ArchicadVersion"
-    $Url = "https://github.com/GRAPHISOFT/archicad-api-devkit/releases/download/$ArchicadVersion.3000/API.Development.Kit.WIN.$ArchicadVersion.3000.zip"
-    & python (Join-Path $AddOn 'Tools\download_and_unzip.py') $Url $DevKit
+    $DevKit = Join-Path $Root 'build/devkits/AC29'
+    & python (Join-Path $AddOn 'Tools/download_and_unzip.py') 'https://github.com/GRAPHISOFT/archicad-api-devkit/releases/download/29.3000/API.Development.Kit.WIN.29.3000.zip' $DevKit
     if ($LASTEXITCODE -ne 0) { throw 'DevKit download failed.' }
     $DevKitSupport = Join-Path $DevKit 'Support'
 }
-if (-not (Test-Path (Join-Path $DevKitSupport 'Inc\ACAPinc.h')) ) { throw "Invalid DevKit Support directory: $DevKitSupport" }
-# Resource compilation also invokes cl.exe and rc.exe. Run from a VS 2022 x64 Developer shell.
-if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) { throw 'Use an x64 Native Tools Command Prompt/Developer PowerShell for Visual Studio 2022 (v143).' }
-& cmake -S $AddOn -B $Build -G 'Visual Studio 17 2022' -A x64 -T v143 "-DAC_VERSION=$ArchicadVersion" "-DAC_API_DEVKIT_DIR=$DevKitSupport"
+if (-not (Test-Path (Join-Path $DevKitSupport 'Inc/ACAPinc.h'))) { throw 'Invalid AC29 DevKit.' }
+if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) { throw 'Run from VS2022 x64 Developer PowerShell (v143).' }
+& cmake -S $AddOn -B $Build -G 'Visual Studio 17 2022' -A x64 -T v143 '-DAC_VERSION=29' "-DAC_API_DEVKIT_DIR=$DevKitSupport"
 if ($LASTEXITCODE -ne 0) { throw 'CMake configuration failed.' }
-& cmake --build $Build --config $Configuration --parallel 2
+& cmake --build $Build --config RelWithDebInfo --parallel 4
 if ($LASTEXITCODE -ne 0) { throw 'Native compilation failed.' }
-$Binary = Join-Path $Build "$Configuration\TapirAddOn_AC${ArchicadVersion}_Win.apx"
-if (-not (Test-Path $Binary)) { throw "No add-on produced at $Binary" }
-$Package = Join-Path $Root "dist\Tapir_1.8.0_zone-fix-20261017.2_AC${ArchicadVersion}_Windows.zip"
-New-Item (Split-Path $Package -Parent) -ItemType Directory -Force | Out-Null
-Compress-Archive -Path $Binary -DestinationPath $Package -Force
+$Binary = Join-Path $Build 'RelWithDebInfo/TapirAddOn_AC29_Win.apx'
+if (-not (Test-Path $Binary)) { throw 'No Windows add-on produced.' }
+New-Item (Join-Path $Root 'addon') -ItemType Directory -Force | Out-Null
+Copy-Item $Binary (Join-Path $Root 'addon/TapirAddOn_AC29_Win.apx') -Force
 Get-FileHash $Binary -Algorithm SHA256
-Write-Output "Windows add-on package: $Package"
