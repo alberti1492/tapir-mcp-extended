@@ -1,0 +1,18 @@
+{
+  "nativeBuild": "passed",
+  "buildId": "99.0-20261109.1",
+  "mcpVersion": "99.0.2",
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "archicadVersion": 29,
+  "nativeCommands": 806,
+  "dispatchKeys": 861,
+  "mcpTestsPassed": 196,
+  "nativeSchemaTestsPassed": 24,
+  "nativeSubtestsPassed": 29,
+  "binarySha256": "b3df795710c1483f3d0e45eadc1d43c4d507a6ffbed851019a72f52817904e5f",
+  "signature": "ad hoc verified",
+  "liveModelTests": "pending"
+}
