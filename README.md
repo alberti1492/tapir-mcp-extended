@@ -5,3 +5,7 @@ Custom AC29 build `99.0-20261109.1` based on Tapir 2.0.0 and SzamosiMate MCP v0.
 The exact Windows build inputs are in [build-inputs.zip](build-inputs.zip). GitHub Actions builds and tests the Windows x64 package on this branch.
 
 [Mac installation ZIP](packages/mac/Tapir_99.0_AC29_Mac_MCP_20261109.zip) for Apple Silicon and Intel.
+
+[Windows x64 installation ZIP](packages/windows/Tapir_99.0_AC29_Windows_MCP_20261109.zip).
+
+[SHA-256 checksums](RELEASE-99-SHA256.json) · [Windows build and tests](https://github.com/alberti1492/tapir-mcp-extended/actions/runs/42592421970)
