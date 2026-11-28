@@ -54,7 +54,7 @@ final class Manager: NSObject, NSApplicationDelegate {
         let menu = NSMenu(); let root = NSMenuItem(); menu.addItem(root)
         let appMenu = NSMenu(); appMenu.addItem(withTitle: "Quit Office MCP Setup", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"); root.submenu = appMenu; NSApp.mainMenu = menu
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 760), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Office MCP Setup · 99.0.8"
+        window.title = "Office MCP Setup · 99.0.9"
         let stack = NSStackView(); stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 12; stack.edgeInsets = NSEdgeInsets(top: 24, left: 24, bottom: 24, right: 24)
         let title = NSTextField(labelWithString: "Connect your design tools"); title.font = .systemFont(ofSize: 26, weight: .semibold); stack.addArrangedSubview(title)
         let subtitle = NSTextField(wrappingLabelWithString: "Set up Archicad, Photoshop and InDesign for Codex or Claude Code. Review office and upstream updates in one place."); stack.addArrangedSubview(subtitle)
@@ -117,7 +117,7 @@ final class Manager: NSObject, NSApplicationDelegate {
         output.string = "Checking office and upstream releases…"
         run("check") { response in
             guard let r = response["result"] as? [String: Any] else { self.output.string = response["error"] as? String ?? "Unable to check updates."; return }
-            var text = "Installed setup app: 99.0.8\nTapir: 99.0 · build 99.0-20261126.1 · MCP: 99.0.7\n\n"
+            var text = "Installed setup app: 99.0.9\nTapir: 99.0 · build 99.0-20261126.1 · MCP: 99.0.7\n\n"
             if let office = r["office"] as? [String: Any] { text += office["available"] as? Bool == true ? "OFFICE UPDATE AVAILABLE: \(office["version"] ?? "")\nClick Download office update to verify and open the installer.\n" : "Your office package is current.\n" }
             if let upstream = r["upstream"] as? [String: [String: Any]] {
                 text += "\nUPSTREAM RELEASES\n"
@@ -138,6 +138,6 @@ final class Manager: NSObject, NSApplicationDelegate {
     @objc func help() { output.string = guide }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
-if CommandLine.arguments.contains("--self-test") { print("Office MCP Setup 99.0.8 loaded successfully"); exit(0) }
+if CommandLine.arguments.contains("--self-test") { print("Office MCP Setup 99.0.9 loaded successfully"); exit(0) }
 let app = NSApplication.shared
 let delegate = Manager(); app.delegate = delegate; app.run()

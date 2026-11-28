@@ -4,7 +4,7 @@ The public GitHub repository carries source; signed/notarized binaries are GitHu
 
 A release is a matched office package. Do not replace native Tapir or Archicad MCP independently in the update channel. Integrate upstream source, regenerate schemas, retain custom/legacy interfaces, compile and test first. New upstream releases shown by the manager are informational.
 
-Build inputs for this release: Office manager 99.0.8; native Tapir 99.0-20261126.1; MCP 99.0.7; Photoshop MCP 1.7.38; InDesign MCP 1.6.1; Node 24.21.0. npm dependencies are pinned in adobe-package-lock.json. The runtime package omits Photoshop's separate standalone chat SDK/CLI; its MCP mode is retained.
+Build inputs for this release: Office manager 99.0.9; native Tapir 99.0-20261126.1; MCP 99.0.7; Photoshop MCP 1.7.38; InDesign MCP 1.6.1; Node 24.21.0. npm dependencies are pinned in adobe-package-lock.json. The runtime package omits Photoshop's separate standalone chat SDK/CLI; its MCP mode is retained.
 
 1. Stage the signed Python/Tapir payload from the preceding matched release. Obtain official Node tarballs for both Mac architectures and verify SHASUMS256.txt. Obtain the matching SQLite prebuilds for both architectures.
 2. Build OfficeMCP.swift for arm64 and x86_64, then run prepare_package.py. Build in a dedicated staging directory, not an installed runtime. Test configuration under temporary profiles and verify no unrelated settings are lost.

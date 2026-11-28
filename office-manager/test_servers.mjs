@@ -1,9 +1,9 @@
 import {spawn} from 'node:child_process';
 import path from 'node:path';
-const root=path.resolve('office-mcp-manager/distribution/base-payload/Library/Application Support/Office MCP/99.0.8');
+const root=path.resolve('office-mcp-manager-99.0.9/distribution/base-payload/Library/Application Support/Office MCP/99.0.9');
 const target=process.argv[2]||'photoshop';
 const args=target==='photoshop'?[path.join(root,'adobe/node_modules/@alisaitteke/photoshop-mcp/dist/index.js')]:[path.join(root,'indesign-session.mjs')];
-const child=spawn(path.join(root,'node'),args,{env:{...process.env,ANALYTICS_DISABLED:'true',POSTHOG_DISABLED:'true',PHOTOSHOP_MCP_HOME:path.resolve('office-mcp-manager/build/test-photoshop-profile')},stdio:['pipe','pipe','pipe']});
+const child=spawn(path.join(root,'node'),args,{env:{...process.env,ANALYTICS_DISABLED:'true',POSTHOG_DISABLED:'true',PHOTOSHOP_MCP_HOME:path.resolve('office-mcp-manager-99.0.9/build/test-photoshop-profile')},stdio:['pipe','pipe','pipe']});
 let buffer='';const stderr=[];let done=false;
 child.stderr.on('data',b=>stderr.push(b));
 const timer=setTimeout(()=>{child.kill('SIGTERM');console.error(target+' MCP timeout (details withheld)');process.exitCode=1},25000);

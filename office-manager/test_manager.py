@@ -26,7 +26,7 @@ class SetupTests(unittest.TestCase):
    with self.assertRaises(ValueError):m.configure(p,{'clients':['claude'],'components':['indesign-mcp']},activate=False)
    self.assertEqual(target.read_text(),'{}')
  def test_versions(self):
-  self.assertGreater(m.version('99.0.9'),m.version('99.0.8'))
+  self.assertGreater(m.version('99.0.10'),m.version('99.0.9'))
   with self.assertRaises(ValueError):m.version('latest; run command')
  def test_update_identity_rejected(self):
   old=m.release;m.release=lambda repo:{'assets':[{'name':'office-update.json','browser_download_url':'https://github.com/a'}]};fetch=m.fetch_json;m.fetch_json=lambda url:{'schemaVersion':1,'version':'99.0.9','teamId':'UNTRUSTED'}

@@ -5,10 +5,10 @@ import xml.etree.ElementTree as ET
 import urllib.request
 sys.path.insert(0, str(Path(__file__).parent/'vendor'))
 import tomlkit
-VERSION='99.0.8'
+VERSION='99.0.9'
 TEAM='85NFHB6JMH'
 REPO='alberti1492/tapir-mcp-extended'
-SHARED=Path('/Library/Application Support/Office MCP/99.0.8')
+SHARED=Path('/Library/Application Support/Office MCP/99.0.9')
 TAPIR=Path('/Library/Application Support/Tapir Office/99.0.7')
 APP=Path('/Applications/Office MCP Setup.app')
 COMPONENTS={'archicad-mcp':('Archicad 29',str(TAPIR/'plugins/tapir-archicad-office/launch-mcp.sh')),

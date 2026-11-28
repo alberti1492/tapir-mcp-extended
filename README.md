@@ -14,7 +14,7 @@ The app reads the public GitHub Releases API and the `office-update.json` asset.
 
 ## Versions
 
-Setup app/installer: 99.0.8. Custom native Tapir: 99.0, exact build 99.0-20261126.1, based on Tapir 2.0.1. Matched MCP: 99.0.7 based on upstream v0.7.1. The catalog contains 848 unique native command names including 17 retained custom contracts. CPU support: Apple Silicon and Intel. macOS 13.5+ for the setup app/runtimes; Archicad and Adobe have their own OS requirements.
+Setup app/installer: 99.0.9. Custom native Tapir: 99.0, exact build 99.0-20261126.1, based on Tapir 2.0.1. Matched MCP: 99.0.7 based on upstream v0.7.1. The catalog contains 848 unique native command names including 17 retained custom contracts. CPU support: Apple Silicon and Intel. macOS 13.5+ for the setup app/runtimes; Archicad and Adobe have their own OS requirements.
 
 ## Source and third parties
 
