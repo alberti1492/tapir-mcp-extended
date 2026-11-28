@@ -6,8 +6,35 @@
 // textContent/paragraphs handles and updates the API_TextType fields (nLine, useEolPos,
 // nonBreaking, width, height) for the given content.
 void SetTextContentAndParagraphs (API_ElementMemo& memo, API_TextType& textData, const GS::UniString& text);
+// The memo mask for writing the content built by SetTextContentAndParagraphs/ApplyTextContent
+// with ACAPI_Element_Change. Before Archicad 28 the content is UTF-16 with character offsets
+// (charCode CC_UniCode), which the *Uni masks declare. With the plain masks every content or
+// height change of a text with two or more characters failed on Archicad 26 (#759) while a
+// one-character text and ACAPI_Element_Create, which takes no memo mask and goes by the
+// element's charCode, worked: that is the pattern of ACAPI_Element_Change taking the handle as
+// an 8-bit string, which ends at the first character's high zero byte, so only a one-character
+// text has paragraph/run ranges that fit. From Archicad 28 the content is a GS::UniString and
+// the plain masks are the only ones.
+#ifdef ServerMainVers_2800
+constexpr UInt64 TextContentMemoMask = APIMemoMask_TextContent | APIMemoMask_Paragraph;
+#else
+constexpr UInt64 TextContentMemoMask = APIMemoMask_TextContentUni | APIMemoMask_ParagraphUni;
+#endif
 const char* JustificationToString (API_JustID just);
+// Shared with GetDetailsOfElementsCommand (ElementCommands.cpp): the origin a level dimension
+// measures from, as the "DimensionOrigin" schema names it.
+const char* DimensionOriginToString (API_DimOriginID origin);
+bool ParseDimensionOriginString (const GS::UniString& origin, API_DimOriginID& result);
 API_JustID ParseJustificationString (const GS::UniString& justification);
+// Shared with GetDetailsOfElementsCommand (ElementCommands.cpp): where the anchor point of a picture
+// is, as ModifyPictures takes it in "position", so a picture read can be sent back where it is.
+API_Coord GetPicturePosition (const API_PictureType& picture);
+
+// Shared by CreateCurtainWallsCommand and ModifyCurtainWallsCommand (ExtendedElementCommands.cpp):
+// rewrite a column/row pattern (API_CWSegmentPatternData) from a CurtainWallPattern object, and the
+// pattern cells of a memo from CurtainWallPatternCell objects. Both return the reason on invalid input.
+GS::Optional<GS::UniString> ApplyCurtainWallPattern (const GS::ObjectState& patternOS, const char* fieldName, API_CWSegmentPatternData& pattern);
+GS::Optional<GS::UniString> ApplyCurtainWallPatternCells (const GS::Array<GS::ObjectState>& cells, const API_Element& element, API_ElementMemo& memo, bool patternChanged);
 
 class CreateElementsCommandBase : public CommandBase
 {
@@ -18,11 +45,22 @@ public:
     virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 protected:
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const = 0;
+    // Called right after ACAPI_Element_Create with the element as SetTypeSpecificParameters
+    // prepared it and the item's parameters, for what the create itself does not keep. An error
+    // deletes the new element.
+    virtual GSErrCode AfterCreate (const API_Element& /*requestedElement*/, const API_Guid& /*newElementGuid*/, const GS::ObjectState& /*parameters*/) const { return NoError; }
+    // AfterCreate for a command that also says why the new element could not be finished: the
+    // item's answer gives failureReason. The default calls AfterCreate and gives no reason.
+    virtual GSErrCode AfterCreateWithReason (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters, GS::UniString& /*failureReason*/) const { return AfterCreate (requestedElement, newElementGuid, parameters); }
 protected:
     GS::String     commandName;
     API_ElemTypeID elemTypeID;
     GS::String     arrayFieldName;
 };
+
+// Optional "layerIndex" of the Create* commands: puts the new element on that layer instead of the layer
+// of the favorite or of the tool defaults. Returns an error response for a missing or locked layer.
+GS::Optional<GS::ObjectState> ApplyLayerIndexFromParameters (const GS::ObjectState& parameters, API_Element& element);
 
 class CreateColumnsCommand : public CreateElementsCommandBase
 {
@@ -49,12 +87,40 @@ public:
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
 };
 
+// The contour line and cover fill of a zone on the floor plan (contourLine, coverFill), shared by
+// GetDetailsOfElements, SetDetailsOfElements and CreateZones. Apply only sets the given fields and,
+// with a mask, marks them in it; it returns an error message for an unknown attribute id.
+void AddZoneContourAndCoverFill (const API_ZoneType& zone, GS::ObjectState& details);
+GS::Optional<GS::UniString> ApplyZoneContourAndCoverFill (const GS::ObjectState& details, API_ZoneType& zone, API_Element* mask);
+void AddZoneDisplayStampPenAndReduction (const API_ZoneType& zone, GS::ObjectState& details);
+GS::Optional<GS::UniString> ApplyZoneDisplayStampPenAndReduction (const GS::ObjectState& details, API_ZoneType& zone, API_Element* mask);
+
+// The 3D surface of a zone (surface: surfaceId and useOnAllSides, the Model panel of the Zone
+// Settings dialog), shared the same way as the contour line and the cover fill.
+void AddZoneSurface (const API_ZoneType& zone, GS::ObjectState& details);
+GS::Optional<GS::UniString> ApplyZoneSurface (const GS::ObjectState& details, API_ZoneType& zone, API_Element* mask);
+
+// The overlap pre-check of CreateZones for a manual zone with the polygon of the existing zone
+// zoneGuid (RecreateZones), which is left out: the error response naming the zone of story floorInd
+// it would overlap, as CreateZones gives it, or nothing.
+GS::Optional<GS::ObjectState> FindOverlapOfZonePolygon (const API_Guid& zoneGuid, short floorInd);
+
 class CreatePolylinesCommand : public CreateElementsCommandBase
 {
 public:
     CreatePolylinesCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+};
+
+class ModifyPolylinesCommand : public CommandBase
+{
+public:
+    ModifyPolylinesCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 };
 
 class CreateLineElementsCommand : public CreateElementsCommandBase
@@ -89,12 +155,30 @@ public:
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
 };
 
+class CreatePicturesCommand : public CreateElementsCommandBase
+{
+public:
+    CreatePicturesCommand ();
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+};
+
 class CreateHatchesCommand : public CreateElementsCommandBase
 {
 public:
     CreateHatchesCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+};
+
+class ModifyHatchesCommand : public CommandBase
+{
+public:
+    ModifyHatchesCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 };
 
 class CreateSplinesCommand : public CreateElementsCommandBase
@@ -137,12 +221,32 @@ public:
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
 };
 
+class CreateRailingsCommand : public CreateElementsCommandBase
+{
+public:
+    CreateRailingsCommand ();
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+};
+
+// Railings along a 3D reference polyline with arc segments. Derived from CreateRailingsCommand for its
+// Execute, which creates each railing with its home story made active.
+class CreateRailingsFromPolylineCommand : public CreateRailingsCommand
+{
+public:
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+};
+
 class CreateLabelsCommand : public CreateElementsCommandBase
 {
 public:
     CreateLabelsCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+    virtual GSErrCode AfterCreate (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const override;
 };
 
 class CreateTextsCommand : public CreateElementsCommandBase
@@ -151,6 +255,69 @@ public:
     CreateTextsCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+    virtual GSErrCode AfterCreate (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const override;
+};
+
+// The custom texts of the two notes of a level dimension. ApplyLevelDimensionSettings points the
+// notes' contentUStr at these strings, so they must live until ACAPI_Element_Create or
+// ACAPI_Element_Change has been called with the element.
+struct LevelDimensionTexts {
+    GS::UniString text1;
+    GS::UniString text2;
+};
+
+class CreateLevelDimensionsCommand : public CreateElementsCommandBase
+{
+public:
+    CreateLevelDimensionsCommand ();
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+
+private:
+    // Kept here because CreateElementsCommandBase calls ACAPI_Element_Create after
+    // SetTypeSpecificParameters has returned.
+    mutable LevelDimensionTexts customTexts;
+};
+
+class CreateAngleDimensionsCommand : public CreateElementsCommandBase
+{
+public:
+    CreateAngleDimensionsCommand ();
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+    virtual GSErrCode AfterCreate (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const override;
+};
+
+class ModifyAngleDimensionsCommand : public CommandBase
+{
+public:
+    ModifyAngleDimensionsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+// Shared by CreateLevelDimensionsCommand and ModifyLevelDimensionsCommand: applies the pen, texts,
+// marker and origin settings of parameters to element.levelDimension, and sets their bits in mask
+// when it is not nullptr. Custom texts are stored in texts. Returns the error response of an invalid value.
+GS::Optional<GS::ObjectState> ApplyLevelDimensionSettings (const GS::ObjectState& parameters, API_Element& element, API_Element* mask, LevelDimensionTexts& texts);
+
+// The content of the two notes of a level dimension read with ACAPI_Element_Get, as Archicad stores
+// it: with the autotext flag off, so an autotext reads as its key, as CreateLevelDimensions takes it.
+LevelDimensionTexts GetLevelDimensionTexts (const API_Element& element);
+
+// "Measured" or "Custom", the content type of a level dimension note.
+GS::UniString LevelDimensionContentTypeToString (API_NoteContentType contentType);
+
+class ModifyLevelDimensionsCommand : public CommandBase
+{
+public:
+    ModifyLevelDimensionsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 };
 
 class ModifyObjectsCommand : public CommandBase
@@ -183,10 +350,59 @@ public:
     virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 };
 
+class ModifyPicturesCommand : public CommandBase
+{
+public:
+    ModifyPicturesCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
 class ModifyLabelsCommand : public CommandBase
 {
 public:
     ModifyLabelsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class ChangeTextContentCommand : public CommandBase
+{
+public:
+    ChangeTextContentCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class ModifyZonesCommand : public CommandBase
+{
+public:
+    ModifyZonesCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+// Shared with SetDetailsOfElementsCommand (ElementCommands.cpp): applies the ZoneSettings
+// fields of the common schema (name, number, category, stamp and the levels) to the zone
+// and marks the changed fields in the mask. Returns an error response for an invalid field.
+GS::Optional<GS::ObjectState> ApplyZoneSettings (const GS::ObjectState& details, API_Element& element, API_Element& mask);
+
+// Called after the ACAPI_Element_Change of ApplyZoneSettings' fields: writes topOffset again
+// when Archicad replaced it while linking the top of the zone to a story in the same change.
+GSErrCode ReapplyZoneTopOffset (const GS::ObjectState& details, const API_Guid& zoneGuid);
+
+class MeasureTextsCommand : public CommandBase
+{
+public:
+    MeasureTextsCommand ();
     virtual GS::String GetName () const override;
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
@@ -218,6 +434,16 @@ GS::Optional<GS::ObjectState> ReadContentForStyleOnlyModify (const API_Guid& ele
 bool StyleNeedsContentRebuild (const GS::ObjectState& style);
 // Builds memo.textContent/paragraphs from either a "runs" array or a plain "text" string.
 GS::Optional<GS::ObjectState> ApplyTextContent (API_ElementMemo& memo, API_TextType& textData, const GS::ObjectState& parameters);
+// Writes widthFactor and charSpaceFactor of a Text or text-class Label again, without a memo, when
+// they differ from the given values. Reported on Archicad 29 (#1585): a create or change that
+// carries the content memo leaves both factors at 1, whatever the element struct holds, while a
+// change of the two fields alone without a memo keeps them. So every write of the content is
+// followed by this. Does nothing for other elements.
+GSErrCode KeepTextFactors (const API_Guid& elemGuid, double widthFactor, double charSpaceFactor);
+// Turns word wrap on for a standalone Text (nonBreaking false) with the given box width in mm,
+// without a memo, so the content and its runs stay as they are. A content write makes the text
+// auto-width (see ApplyTextContent), so CreateTexts and ModifyTexts call this after it.
+GSErrCode SetTextWrapWidth (const API_Guid& elemGuid, double width);
 
 void AddLabelLeaderLineDetails (GS::ObjectState& os, const API_LabelType& label);
 // Returns an error response for an attribute reference that cannot be resolved.
@@ -226,5 +452,11 @@ GS::Optional<GS::ObjectState> ApplyLabelLeaderLineSettableDetails (const GS::Obj
 void AddLabelSymbolStyleDetails (GS::ObjectState& os, const API_LabelType& label);
 // Returns an error response for a fontName no loaded font has.
 GS::Optional<GS::ObjectState> ApplyLabelSymbolStyleSettableDetails (const GS::ObjectState& details, API_LabelType& label, API_Element* mask);
+
+// Adds "textWay", the label's text direction (API_LabelType::textWay), for either label class.
+void AddLabelTextWay (GS::ObjectState& os, const API_LabelType& label);
+// Applies the label-level "textWay" of a CreateLabels/ModifyLabels item, for either label class.
+// Returns an error response when symbolStyle carries a textWay too.
+GS::Optional<GS::ObjectState> ApplyLabelTextWay (const GS::ObjectState& item, API_LabelType& label, API_Element* mask);
 
 }

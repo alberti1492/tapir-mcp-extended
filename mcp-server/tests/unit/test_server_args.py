@@ -1,0 +1,198 @@
+import sys
+from unittest.mock import MagicMock
+
+import pytest
+
+from tapir_archicad_mcp.app import mcp
+
+
+@pytest.fixture(autouse=True)
+def mock_server_run(monkeypatch):
+    """
+    Mocks mcp.run to prevent the server from actually running
+    and blocking during CLI configuration tests.
+    """
+    mock_run = MagicMock()
+    monkeypatch.setattr(mcp, "run", mock_run)
+    return mock_run
+
+
+def _clear_http_env(monkeypatch):
+    """Removes every TAPIR_MCP_* override so defaults apply."""
+    for name in (
+        "TAPIR_MCP_HOST",
+        "TAPIR_MCP_PORT",
+        "TAPIR_MCP_STREAMABLE_HTTP_PATH",
+        "TAPIR_MCP_MOUNT_PATH",
+        "TAPIR_MCP_TOKEN",
+        "TAPIR_MCP_ASYNC_THRESHOLD_SECONDS",
+        "TAPIR_MCP_JOB_TTL_SECONDS",
+        "TAPIR_MCP_MAX_COMPLETED_JOBS",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_server_defaults_configuration(monkeypatch, mock_server_run):
+    """
+    Running main() without arguments or environment variables resolves to the
+    stdio transport, which takes no host/port options.
+    """
+    _clear_http_env(monkeypatch)
+
+    # Mock CLI arguments to be empty (just script name)
+    monkeypatch.setattr(sys, "argv", ["server.py"])
+
+    # Run main entrypoint
+    from tapir_archicad_mcp.server import main
+    main()
+
+    mock_server_run.assert_called_once_with(transport="stdio")
+
+
+def test_http_transport_defaults_configuration(monkeypatch, mock_server_run):
+    """
+    Without overrides, an HTTP transport binds the documented defaults and
+    serves streamable-http on /mcp.
+    """
+    _clear_http_env(monkeypatch)
+    monkeypatch.setattr(sys, "argv", ["server.py", "--transport", "streamable-http"])
+
+    from tapir_archicad_mcp.server import main
+    main()
+
+    mock_server_run.assert_called_once_with(
+        transport="streamable-http", host="127.0.0.1", port=8000, streamable_http_path="/mcp"
+    )
+
+
+def test_server_env_fallback_configuration(monkeypatch, mock_server_run):
+    """
+    Tests that environment variables are correctly picked up and forwarded to
+    the transport when no CLI overrides are provided.
+    """
+    monkeypatch.setenv("TAPIR_MCP_HOST", "10.0.0.5")
+    monkeypatch.setenv("TAPIR_MCP_PORT", "9999")
+    monkeypatch.setenv("TAPIR_MCP_STREAMABLE_HTTP_PATH", "/env-http-path")
+    monkeypatch.setenv("TAPIR_MCP_MOUNT_PATH", "/env-sse-path")
+
+    monkeypatch.setattr(sys, "argv", ["server.py", "--transport", "streamable-http"])
+
+    from tapir_archicad_mcp.server import main
+    main()
+
+    mock_server_run.assert_called_once_with(
+        transport="streamable-http", host="10.0.0.5", port=9999, streamable_http_path="/env-http-path"
+    )
+
+
+def test_server_cli_override_configuration(monkeypatch, mock_server_run):
+    """
+    Tests that passing CLI flags overrides any existing environment variables
+    and resolves correctly on the transport call.
+    """
+    # Set environment variables that should be overridden
+    monkeypatch.setenv("TAPIR_MCP_HOST", "10.0.0.5")
+    monkeypatch.setenv("TAPIR_MCP_PORT", "9999")
+
+    # Pass different values via command line flags
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "server.py",
+            "--transport",
+            "sse",
+            "--host",
+            "192.168.1.100",
+            "--port",
+            "7070",
+            "--mount-path",
+            "/cli-sse-path"
+        ]
+    )
+
+    from tapir_archicad_mcp.server import main
+    main()
+
+    # Assert CLI overrides took precedence over ENVs
+    mock_server_run.assert_called_once_with(
+        transport="sse",
+        host="192.168.1.100",
+        port=7070,
+        sse_path="/cli-sse-path/sse",
+        message_path="/cli-sse-path/messages/",
+    )
+
+
+@pytest.mark.parametrize(
+    ("mount_path", "expected"),
+    [
+        (None, {}),
+        ("/", {}),
+        ("archicad", {"sse_path": "/archicad/sse", "message_path": "/archicad/messages/"}),
+        ("/archicad/", {"sse_path": "/archicad/sse", "message_path": "/archicad/messages/"}),
+    ],
+)
+def test_sse_paths_from_legacy_mount_path(mount_path, expected):
+    from tapir_archicad_mcp.server import sse_paths_from_mount_path
+
+    assert sse_paths_from_mount_path(mount_path) == expected
+
+
+def test_job_configuration_defaults_and_environment_cli_precedence(monkeypatch):
+    from tapir_archicad_mcp.server import parse_args
+
+    _clear_http_env(monkeypatch)
+    monkeypatch.setattr(sys, "argv", ["server.py"])
+    args = parse_args()
+    assert (args.async_threshold_seconds, args.job_ttl_seconds, args.max_completed_jobs) == (45, 86400, 128)
+    monkeypatch.setenv("TAPIR_MCP_ASYNC_THRESHOLD_SECONDS", "12.5")
+    monkeypatch.setenv("TAPIR_MCP_JOB_TTL_SECONDS", "3600")
+    monkeypatch.setenv("TAPIR_MCP_MAX_COMPLETED_JOBS", "20")
+    args = parse_args()
+    assert (args.async_threshold_seconds, args.job_ttl_seconds, args.max_completed_jobs) == (12.5, 3600, 20)
+    monkeypatch.setattr(sys, "argv", [
+        "server.py", "--async-threshold-seconds", "5", "--job-ttl-seconds", "0", "--max-completed-jobs", "2",
+    ])
+    args = parse_args()
+    assert (args.async_threshold_seconds, args.job_ttl_seconds, args.max_completed_jobs) == (5, 0, 2)
+
+
+@pytest.mark.parametrize("flag,value", [
+    ("--async-threshold-seconds", "0"), ("--async-threshold-seconds", "-1"),
+    ("--async-threshold-seconds", "nan"), ("--async-threshold-seconds", "inf"),
+    ("--async-threshold-seconds", "invalid"), ("--job-ttl-seconds", "-1"),
+    ("--job-ttl-seconds", "nan"), ("--job-ttl-seconds", "inf"),
+    ("--max-completed-jobs", "0"), ("--max-completed-jobs", "-1"),
+    ("--max-completed-jobs", "1.5"),
+])
+def test_invalid_job_configuration_fails_at_startup(monkeypatch, flag, value):
+    from tapir_archicad_mcp.server import parse_args
+
+    _clear_http_env(monkeypatch)
+    monkeypatch.setattr(sys, "argv", ["server.py", flag, value])
+    with pytest.raises(SystemExit) as error:
+        parse_args()
+    assert error.value.code == 2
+
+
+def test_invalid_environment_can_be_overridden_and_settings_reach_lifespan(monkeypatch, mock_server_run):
+    import tapir_archicad_mcp.app as app_module
+    from tapir_archicad_mcp.server import main
+
+    _clear_http_env(monkeypatch)
+    monkeypatch.setenv("TAPIR_MCP_JOB_TTL_SECONDS", "invalid")
+    monkeypatch.setattr(sys, "argv", ["server.py", "--job-ttl-seconds", "0", "--async-threshold-seconds", "3"])
+    main()
+    assert app_module.job_settings.job_ttl_seconds == 0
+    assert app_module.job_settings.async_threshold_seconds == 3
+
+
+def test_invalid_environment_is_rejected(monkeypatch):
+    from tapir_archicad_mcp.server import parse_args
+
+    _clear_http_env(monkeypatch)
+    monkeypatch.setenv("TAPIR_MCP_JOB_TTL_SECONDS", "nan")
+    monkeypatch.setattr(sys, "argv", ["server.py"])
+    with pytest.raises(SystemExit):
+        parse_args()

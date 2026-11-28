@@ -1,30 +1,32 @@
-# Tapir MCP Extended — 1.8.0
+# Tapir Extended and Office MCP Setup
 
-Private cross-platform source distribution of the extended Tapir add-on and its matching Archicad MCP server. This is a local development version, **not an official upstream Tapir release**.
+Custom Tapir for Archicad 29, the matched Archicad MCP, and a macOS setup/update app for Codex and Claude Code. Optional Photoshop and InDesign MCP connections are included in the office installer.
 
-- **Add-on:** `archicad-addon/`, build ID `1.8.0-zone-fix-20261017.2`.
-- **MCP server:** `mcp-server/`, including 316 Tapir command schemas, command search, batch workflow instructions and native Zone quantity verification after Archicad becomes idle.
-- **Windows:** automatic AC29 and AC30 x64 builds in [Actions](https://github.com/alberti1492/tapir-mcp-extended/actions); see [Windows installation](docs/WINDOWS.md).
-- **macOS:** build from the same source; see [Mac setup](docs/MACOS.md).
+## Install on a Mac
 
-The extension covers native settings/geometry for curtain walls, railings, stairs and other elements; profile and beam/column segment controls; GDL library authoring; saved-view Design Options; and Zone authoring. Coverage has limits: **all Archicad UI settings are not exposed**. See [capability matrix](development/API-MATRIX.md), [authoring support](development/AUTHORING-1.8.0.md), and [validation/limitations](development/VALIDATION-1.8.0.json).
+Download the latest **Office MCP Setup** package from [Releases](https://github.com/alberti1492/tapir-mcp-extended/releases). Open the signed/notarized `.pkg` and approve macOS Installer. Customize whether to install the Archicad 29 add-on. The setup app opens afterward: select Codex and/or Claude Code, select connections, and click **Connect selected tools**.
 
-## Download Windows builds
+Restart your AI client after setup. Save and restart Archicad after a Tapir update. Open Adobe applications before using their connectors and allow macOS Automation when prompted. The app provides read-only connection-test prompts and daily update notifications. Python and Node are bundled; no terminal commands are needed.
 
-**[Download the complete Windows test kit](packages/windows/Tapir_MCP_1.8.0_Windows_Testkit.zip)** from the repository (use **Download raw** on the file page). It includes AC29/AC30 x64 add-ons, the full MCP server, locked dependencies, setup script and START-HERE instructions. Extract the entire ZIP first. This committed copy remains available independently of Actions artifact retention.
+## Updates
 
-Windows compilation and MCP tests passed on 20 October 2026. [Checksums and evidence](development/WINDOWS-VALIDATION.json). **Live Windows Archicad modelling has not been tested.**
+The app reads the public GitHub Releases API and the `office-update.json` asset. It installs only matched office packages with the pinned Developer ID team, a matching SHA-256 checksum, matching package version and Gatekeeper approval. Upstream Tapir/MCP/Adobe release checks are informational: upstream changes must be integrated and tested before becoming an office update. No upstream replacement of the custom fork occurs automatically.
 
-Open **Actions → Windows add-on and MCP → latest successful run → Artifacts**. Download the add-on matching your Archicad major version. Extract the artifact and the contained add-on ZIP, then install the `.apx` through Archicad's Add-On Manager. The MCP wheel is platform-independent Python; `scripts/setup-windows.ps1` installs it from the checkout with locked dependencies.
+## Versions
 
-GitHub Actions must be enabled on this private repository. If no successful run exists, a Windows binary has **not** yet been produced. A successful compile is separate from live testing inside Windows Archicad.
+Setup app/installer: 99.0.8. Custom native Tapir: 99.0, exact build 99.0-20261126.1, based on Tapir 2.0.1. Matched MCP: 99.0.7 based on upstream v0.7.1. The catalog contains 848 unique native command names including 17 retained custom contracts. CPU support: Apple Silicon and Intel. macOS 13.5+ for the setup app/runtimes; Archicad and Adobe have their own OS requirements.
 
-## Validation status
+## Source and third parties
 
-The original `.2` source was compiled for AC29/AC30 on Mac (211 native checks per SDK, 24 schema tests). Targeted AC29 Mac live regression and the attached MCP connection passed, including 14/17 m² Zone edits, 10/20% reductions, fixed height, GDL height names and saved views. These historical results do not certify Windows runtime behaviour. Current portable-source and Windows CI results are tracked separately in Actions and [portability validation](development/PORTABILITY.md).
+- `archicad-addon/`: extended native source; Graphisoft DevKit must be obtained separately.
+- `mac-components/`: retained Mac Components prototype with existing limitations.
+- `mcp-server/`: matched MCP, batch/build/zone safeguards and compatible schemas.
+- `office-manager/`: setup app, client configuration and signed-update checks.
+- Photoshop: https://github.com/alisaitteke/photoshop-mcp
+- InDesign: https://github.com/nutriandrea/adobe-indesign-mcp
 
-## Source and licensing
+Upstream licenses are retained. Adobe and Archicad applications and AI client subscriptions are not included. The Photoshop connection uses its MCP server; the standalone Photoshop chat UI is outside this package. Claude Code must be a local Code session, not a cloud session. Ordinary Claude Chat / ChatGPT connector setup is separate.
 
-Tapir derives from [ENZYME-APD/tapir-archicad-automation](https://github.com/ENZYME-APD/tapir-archicad-automation) at commit `1a48a26ddd7d526a1e171f6a070f507fa5be47e4`. The MCP server derives from [lgradisar/archicad-mcp](https://github.com/lgradisar/archicad-mcp). Both MIT notices are retained in [LICENSE](LICENSE) and [mcp-server/LICENSE](mcp-server/LICENSE). See [PROVENANCE.json](PROVENANCE.json).
+## Validation limits
 
-Project models, private test archives, Graphisoft SDK downloads, local environments, credentials and unrelated release/bot workflows are excluded. SDKs are obtained from Graphisoft by the build workflow and are subject to Graphisoft's own licence.
+The prior native/MCP release passed 260 MCP tests and native schema tests. The manager release has its own configuration, update-validation and bundled-runtime checks. New standard-account Mac installation and actual Adobe/Archicad document operations require an office pilot; protocol discovery alone does not prove model/document editing.

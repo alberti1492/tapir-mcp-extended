@@ -1,9 +1,0 @@
-{
-  "version": "1.8.0",
-  "variant": "local advanced-native development build; not an upstream release",
-  "source": "docs/archicad-addon in this repository",
-  "sha256": {
-    "command_definitions.js": "ece18024fb4303d79aab0970b9f38123151b342935a0e938857a50ef2507fc0c",
-    "common_schema_definitions.js": "99df6a82b3ed4f0910c2bdffea7d835b60da023ed4f4d4c96716ab3e9eba7c9f"
-  }
-}

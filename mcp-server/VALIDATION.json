@@ -1,0 +1,19 @@
+{
+  "version": "0.6.7+tapir190.1",
+  "base": "SzamosiMate/tapir-archicad-MCP v0.6.7",
+  "schemas": 506,
+  "tapirCommands": 452,
+  "officialCommands": 54,
+  "testsPassed": 180,
+  "liveVerified": {
+    "archicadVersion": 29,
+    "tapirBuild": "1.9.0-upstream-20261026.1",
+    "transport": "stdio",
+    "zoneLabelRead": true,
+    "nativePngImage": true,
+    "modelWrites": 0
+  },
+  "windowsRuntimeTested": false,
+  "nativeAddonChanged": false,
+  "codexRestartRequired": true
+}

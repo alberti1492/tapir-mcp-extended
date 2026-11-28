@@ -1,0 +1,1 @@
+The live regression project is maintained by upstream Tapir. Obtain TestProject.pla from the upstream ENZYME-APD repository using Git LFS when running live model tests. It is intentionally not vendored here; offline schema/MCP tests do not require it.

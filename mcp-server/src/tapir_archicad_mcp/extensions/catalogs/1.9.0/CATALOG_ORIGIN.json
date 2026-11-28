@@ -1,0 +1,9 @@
+{
+  "tapirUpstream": "https://github.com/ENZYME-APD/tapir-archicad-automation",
+  "upstreamCommit": "6323441a9000912ba1a7a6df9aaf73c7f7cff936",
+  "localSource": "tapir-cross-platform @ 7572decc22c042f4f633d3831f3a7799d163171e plus Viewport Components prototype",
+  "version": "1.9.0",
+  "buildId": "1.9.0-upstream-20261026.1",
+  "nativeCommands": 452,
+  "validation": "test build; native live validation pending"
+}

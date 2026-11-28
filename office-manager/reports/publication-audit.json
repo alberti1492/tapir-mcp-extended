@@ -1,0 +1,7 @@
+{
+  "commits": 18,
+  "textBlobsScanned": 1880,
+  "protectedPathsNotRead": [],
+  "findings": [],
+  "limitation": "Pattern audit is not a guarantee of absence of all private information."
+}

@@ -323,31 +323,6 @@ GS::Optional<GS::ObjectState> ReadReferenceGeometry (const API_Element& element,
 #endif
 
 #ifdef ServerMainVers_2900
-CreateRailingsCommand::CreateRailingsCommand () : CreateElementsCommandBase ("CreateRailings", API_RailingID, "railingsData") {}
-GS::Optional<GS::UniString> CreateRailingsCommand::GetInputParametersSchema () const {
-    return R"({"type":"object","properties":{"railingsData":{"type":"array","items":{"type":"object","properties":{
-        "favoriteName":{"type":"string"},"coordinates":{"type":"array","items":{"$ref":"#/Coordinate2D"},"minItems":2},
-        "zCoordinate":{"type":"number"},"floorIndex":{"type":"integer"},"height":{"type":"number","exclusiveMinimum":0},
-        "arcs":{"type":"array","items":{"$ref":"#/NativeReferenceArc"}},"vertexHeights":{"type":"array","items":{"type":"number"}},
-        "nativeSettings":{"$ref":"#/NativeRailingSettings"}},"required":["coordinates","zCoordinate"],"additionalProperties":false}}},"required":["railingsData"],"additionalProperties":false})";
-}
-GS::Optional<GS::ObjectState> CreateRailingsCommand::SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const {
-    GS::ObjectState geometry;
-    GS::Array<double> heights;
-    GS::Array<GS::ObjectState> points, arcs;
-    parameters.Get ("coordinates", points); geometry = GS::ObjectState ("coordinates", points);
-    if (parameters.Get ("arcs", arcs)) geometry.Add ("arcs", arcs);
-    if (NativeBinding::GetNativeNumbers (parameters, "vertexHeights", heights)) geometry.Add ("vertexHeights", heights);
-    double z = 0; parameters.Get ("zCoordinate", z); geometry.Add ("zCoordinate", z);
-    short floor = 0; if (parameters.Get ("floorIndex", floor)) geometry.Add ("floorIndex", floor);
-    GS::ObjectState native ("elementType", "Railing", "geometry", geometry);
-    API_Element mask = {}; UInt64 memoMask = 0; bool changed = false;
-    if (auto error = NativeElements::Apply (element, mask, memo, memoMask, changed, stories, native, true); error.HasValue ()) return error;
-    double height = 0;
-    if (parameters.Get ("height", height)) element.railing.defSegment.height = height;
-    return {};
-}
-
 ModifyNativeElementsCommandBase::ModifyNativeElementsCommandBase (const GS::String& name, API_ElemTypeID type) : CommandBase (CommonSchema::Used), name (name), type (type) {}
 GS::String ModifyNativeElementsCommandBase::GetName () const { return name; }
 GS::Optional<GS::UniString> ModifyNativeElementsCommandBase::GetInputParametersSchema () const {
@@ -418,24 +393,24 @@ GS::ObjectState ModifyNativeElementsCommandBase::Execute (const GS::ObjectState&
     }
     return response;
 }
-ModifyStairsCommand::ModifyStairsCommand () : ModifyNativeElementsCommandBase ("ModifyStairs", API_StairID) {}
-ModifyRailingsCommand::ModifyRailingsCommand () : ModifyNativeElementsCommandBase ("ModifyRailings", API_RailingID) {}
-ModifyCurtainWallsCommand::ModifyCurtainWallsCommand () : ModifyNativeElementsCommandBase ("ModifyCurtainWalls", API_CurtainWallID) {}
+ModifyNativeStairsCommand::ModifyNativeStairsCommand () : ModifyNativeElementsCommandBase ("ModifyStairs", API_StairID) {}
+ModifyNativeRailingsCommand::ModifyNativeRailingsCommand () : ModifyNativeElementsCommandBase ("ModifyRailings", API_RailingID) {}
+ModifyNativeCurtainWallsCommand::ModifyNativeCurtainWallsCommand () : ModifyNativeElementsCommandBase ("ModifyCurtainWalls", API_CurtainWallID) {}
 
-GS::String ModifyStairsCommand::GetName () const { return "ModifyStairs"; }
+GS::String ModifyNativeStairsCommand::GetName () const { return "ModifyStairs"; }
 
-GS::String ModifyRailingsCommand::GetName () const { return "ModifyRailings"; }
+GS::String ModifyNativeRailingsCommand::GetName () const { return "ModifyRailings"; }
 
-GS::String ModifyCurtainWallsCommand::GetName () const { return "ModifyCurtainWalls"; }
-GS::Optional<GS::UniString> ModifyStairsCommand::GetInputParametersSchema () const {
+GS::String ModifyNativeCurtainWallsCommand::GetName () const { return "ModifyCurtainWalls"; }
+GS::Optional<GS::UniString> ModifyNativeStairsCommand::GetInputParametersSchema () const {
     return R"({"type":"object","properties":{"elementsWithSettings":{"type":"array","minItems":1,"items":{"type":"object","properties":{"elementId":{"$ref":"#/ElementId"},"nativeSettings":{"$ref":"#/NativeStairFamilySettings"}},"required":["elementId","nativeSettings"],"additionalProperties":false}}},"required":["elementsWithSettings"],"additionalProperties":false})";
 }
 
-GS::Optional<GS::UniString> ModifyRailingsCommand::GetInputParametersSchema () const {
+GS::Optional<GS::UniString> ModifyNativeRailingsCommand::GetInputParametersSchema () const {
     return R"({"type":"object","properties":{"elementsWithSettings":{"type":"array","minItems":1,"items":{"type":"object","properties":{"elementId":{"$ref":"#/ElementId"},"nativeSettings":{"$ref":"#/NativeRailingFamilySettings"}},"required":["elementId","nativeSettings"],"additionalProperties":false}}},"required":["elementsWithSettings"],"additionalProperties":false})";
 }
 
-GS::Optional<GS::UniString> ModifyCurtainWallsCommand::GetInputParametersSchema () const {
+GS::Optional<GS::UniString> ModifyNativeCurtainWallsCommand::GetInputParametersSchema () const {
     return R"({"type":"object","properties":{"elementsWithSettings":{"type":"array","minItems":1,"items":{"type":"object","properties":{"elementId":{"$ref":"#/ElementId"},"nativeSettings":{"$ref":"#/NativeCurtainWallFamilySettings"}},"required":["elementId","nativeSettings"],"additionalProperties":false}}},"required":["elementsWithSettings"],"additionalProperties":false})";
 }
 

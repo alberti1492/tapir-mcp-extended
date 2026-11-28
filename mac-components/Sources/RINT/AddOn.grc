@@ -1,0 +1,14 @@
+'STR#' 32500 "Add-on Name and Description" {
+ "Viewport Components"
+ "Native Komponenten direkt im Modell - Prototyp 0.1.0"
+}
+'STR#' 32501 "Menu" {
+ "Komponenten"
+ "Komponente erstellen (Cmd+K)^E3"
+ "Komponentenliste^E3"
+ "Einzigartig machen^E3"
+ "Aufloesen^E3"
+ "Komponente bearbeiten^E3"
+ "Bearbeitung uebernehmen^E3"
+ "Bearbeitung verwerfen^E3"
+}
