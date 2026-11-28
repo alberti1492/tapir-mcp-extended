@@ -1,0 +1,9 @@
+{
+  "version": "99.0.8",
+  "notarization": "Accepted",
+  "submissionId": "15d19782-3190-4226-b924-d5cd7d4bc9ff",
+  "stapler": "passed",
+  "gatekeeper": "passed",
+  "packageSha256": "8aa93d58444d6643b90f9021f0980c9f252420f289f83870945f6d106b39cb7e",
+  "standardUserPilot": "pending"
+}
